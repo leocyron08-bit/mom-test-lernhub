@@ -1,0 +1,4 @@
+# Design-Runden und Bewertungs-Boards bleiben lokal
+entwuerfe/
+.DS_Store
+__pycache__/

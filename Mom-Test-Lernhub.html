@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mom Test Lernhub</title>
+<meta name="description" content="The Mom Test von Rob Fitzpatrick auf Deutsch: das Prinzip in 60 Sekunden, 20 Lektionen in vier Themen, Nachschlagen und Quiz.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d97757'/><path d='M8 10h16v10H14l-5 4v-4H8z' fill='white'/></svg>">
+<style>
+:root{
+  --bg:#faf9f5;--card:#fff;--text:#1f1e1d;--text2:#3d3c38;--muted:#6b6a65;--line:#e8e6dc;--soft:#f3f1ea;--chip:#efede4;
+  --accent:#d97757;--accent-text:#b85a3b;--ok:#2f7d4f;--ok-bg:#eef7f1;--bad:#b3402f;--bad-bg:#fbefec;
+  --tipp-bg:#eef4fb;--tipp:#6a9bcc;--warn-bg:#fdf3e7;--warn:#e0a03a;--code-bg:#f0eee6;--kbd-line:#dcd9cd;
+  --pre:#1f1e1d;--pre-text:#f0eee6;--header:rgba(250,249,245,.9);--shadow:0 1px 3px rgba(0,0,0,.08);--invert:#1f1e1d;--invert-text:#fff;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#191917;--card:#232321;--text:#ecebe4;--text2:#cfcdc4;--muted:#a19f96;--line:#373632;--soft:#2b2a27;--chip:#2b2a27;
+  --accent-text:#ee9a7c;--ok:#74c48f;--ok-bg:#1f3527;--bad:#f08a78;--bad-bg:#3d2420;
+  --tipp-bg:#1e2a36;--warn-bg:#36291a;--code-bg:#33322e;--kbd-line:#4a4944;
+  --pre:#0f0f0e;--header:rgba(25,25,23,.88);--shadow:0 1px 3px rgba(0,0,0,.4);--invert:#ecebe4;--invert-text:#191917;
+}}
+:root[data-theme="dark"]{
+  --bg:#191917;--card:#232321;--text:#ecebe4;--text2:#cfcdc4;--muted:#a19f96;--line:#373632;--soft:#2b2a27;--chip:#2b2a27;
+  --accent-text:#ee9a7c;--ok:#74c48f;--ok-bg:#1f3527;--bad:#f08a78;--bad-bg:#3d2420;
+  --tipp-bg:#1e2a36;--warn-bg:#36291a;--code-bg:#33322e;--kbd-line:#4a4944;
+  --pre:#0f0f0e;--header:rgba(25,25,23,.88);--shadow:0 1px 3px rgba(0,0,0,.4);--invert:#ecebe4;--invert-text:#191917;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;background:var(--header);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.logo{font-weight:700;display:flex;align-items:center;gap:9px;text-decoration:none;font-size:16px}
+.logo span{width:24px;height:24px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.sp{flex:1}
+.switch{display:flex;background:var(--chip);border-radius:12px;padding:4px}
+.switch a{padding:8px 18px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
+.switch a.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:17px;display:grid;place-items:center}
+main{max-width:1180px;margin:auto;padding:0 20px 90px;min-height:70vh}
+.view{display:none}.view.on{display:block;animation:ein .25s ease}
+@keyframes ein{from{transform:translateY(6px)}to{transform:none}}
+.hero{padding:52px 0 28px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent-text);text-transform:uppercase;letter-spacing:.08em}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.025em}
+.hero p{font-size:18px;color:var(--muted);max-width:660px;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:end}
+.gesamt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gesamt .zahl{font-size:34px;font-weight:700;line-height:1}
+.gesamt .zahl small{font-size:15px;color:var(--muted);font-weight:500}
+.gesamt .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:12px 0 16px;display:flex}
+.gesamt .t div{height:100%;transition:width .4s}
+.gesamt .btn{width:100%;text-align:center}
+.gesamt .reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;margin-top:10px;padding:0;text-decoration:underline}
+.suche{margin-top:24px;max-width:580px;position:relative}
+.suche input{width:100%;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--text)}
+.suche input::placeholder{color:var(--muted)}
+.suche input:focus{outline:2px solid var(--accent);border-color:transparent}
+.suche svg{position:absolute;left:16px;top:16px;color:var(--muted)}
+#treffer{margin-top:10px;max-width:580px}
+.treffer{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;text-decoration:none}
+.treffer:hover{border-color:var(--text)}
+.treffer small{color:var(--muted)}
+.treffer mark{background:#f6d7c9;color:inherit;border-radius:3px;padding:0 2px}
+[data-theme="dark"] .treffer mark{background:#5a3a2c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .treffer mark{background:#5a3a2c}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.card .bar{height:4px;width:40px;border-radius:2px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card p{margin:0 0 16px;color:var(--text2);flex:1}
+.fort{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.fort .t{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fort .t div{height:100%;transition:width .3s}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--invert);background:var(--invert);color:var(--invert-text);padding:10px 16px;border-radius:10px;font-size:14.5px;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:600;line-height:1.3}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--text)}
+.btn.akzent{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:28px;margin:64px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--muted);margin:0 0 22px}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+kbd{border:1px solid var(--kbd-line);border-bottom-width:2px;background:var(--card)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.cheat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cheat code{font-size:14px;color:var(--accent-text);background:none;padding:0}
+.cheat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.glossar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px;columns:2;column-gap:40px}
+.glossar details{border-top:1px solid var(--line);break-inside:avoid}
+.glossar summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.glossar summary::-webkit-details-marker{display:none}
+.glossar summary:after{content:"+";color:var(--muted);font-weight:400}
+.glossar details[open] summary:after{content:"–"}
+.glossar p{margin:0 0 14px;color:var(--muted)}
+.cta{margin-top:56px;background:var(--invert);color:var(--invert-text);border-radius:18px;padding:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h3{margin:0;font-size:22px;flex:1;min-width:220px}
+.dialog{background:var(--card);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15.5px;line-height:1.65}
+.vergleich .dialog{background:rgba(255,255,255,.55)}
+[data-theme="dark"] .vergleich .dialog{background:rgba(0,0,0,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vergleich .dialog{background:rgba(0,0,0,.22)}}
+article>div>.dialog{background:var(--soft)}
+.faust{counter-reset:f;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px;padding:0;margin:0;list-style:none}
+.faust li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 50px;position:relative;font-size:15px}
+.faust li:before{content:counter(f);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--accent-text);font-size:12px;font-weight:700;display:grid;place-items:center}
+.cheat code{font-family:inherit;font-weight:600;font-size:15px}
+.regeln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.regeln div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.regeln b{display:block;font-size:13px;color:var(--accent-text);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.regeln p{margin:0;font-weight:600;font-size:16.5px;line-height:1.4}
+.wahl .trainer{border-color:var(--accent);border-style:dashed}
+/* Lektion */
+.krumen{padding:24px 0 18px;font-size:14px;color:var(--muted)}
+.krumen a{color:var(--muted)}
+.lesen{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:start}
+.liste{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-height:calc(100vh - 104px);overflow:auto}
+.liste summary{list-style:none;cursor:default}
+.liste summary::-webkit-details-marker{display:none}
+.liste h4{margin:0 0 4px;font-size:16px}
+.liste .fort{margin:8px 0 10px}
+.liste a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;text-decoration:none;font-size:14.5px;line-height:1.35}
+.liste a:hover{background:var(--soft)}
+.liste a.on{background:var(--soft);font-weight:600}
+.liste a i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;color:var(--muted)}
+.liste a.ok i{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.andere{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.andere a{font-size:13.5px;padding:6px 10px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4.5vw,48px)}
+article .kopf{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}
+article .intro{font-size:19px;color:var(--text2);margin:0 0 8px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+article h4{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
+article p,article li{font-size:16.5px}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+.lesebreite{max-width:760px}
+pre{position:relative;background:var(--pre);color:var(--pre-text);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.55;margin:14px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.kopier{position:absolute;top:8px;right:8px;background:#3a3936;color:#e8e6dc;border:0;border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit;opacity:.85}
+.kopier:hover{opacity:1;background:#4a4945}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tbl td:first-child{white-space:nowrap}
+.tbl td:first-child code,.tbl td:first-child kbd{white-space:nowrap}
+.tbl.gross td:first-child{white-space:normal}
+.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.vergleich>div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.vergleich ul{margin:8px 0 0;padding-left:18px}.vergleich p{margin:6px 0 0}
+.vergleich .schlecht{background:var(--bad-bg)}.vergleich .gut{background:var(--ok-bg)}
+.loop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0;font-weight:600}
+.loop span{background:var(--soft);border:1px solid var(--line);padding:10px 14px;border-radius:10px}
+.loop i{font-style:normal;color:var(--accent);font-size:20px}
+.tipp,.warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15.5px}
+.tipp{background:var(--tipp-bg);border-left:4px solid var(--tipp)}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn)}
+.merke{margin-top:36px;background:var(--soft);border-radius:14px;padding:20px 24px}
+.merke h5,.probier h5{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.merke ul{margin:0;padding-left:20px}
+.probier{margin-top:14px;border:2px dashed var(--accent);border-radius:14px;padding:18px 22px}
+.probier h5{color:var(--accent-text)}
+.probier p{margin:0}
+.unten{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.fertig-box{width:100%;background:var(--soft);border-radius:14px;padding:24px;text-align:center}
+.hinweis-tasten{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:right}
+/* Quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);max-width:740px;margin:0 auto}
+.wahl{display:grid;gap:10px;margin:18px 0 6px}
+.wahl button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font:inherit;color:var(--text)}
+.wahl button:hover{border-color:var(--text)}
+.wahl small{color:var(--muted)}
+.wahl .rechts{text-align:right;flex:none}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:20px}
+.prog div{height:100%;background:var(--accent);transition:width .3s}
+.qtag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px}
+.quiz h3{font-size:21px;margin:6px 0 18px;line-height:1.35}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--text)}
+.opt b{flex:none;width:24px;height:24px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--text)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.expl{padding:14px 16px;border-radius:12px;background:var(--soft);margin:6px 0 18px;font-size:15.5px}
+.expl a{color:var(--accent-text);font-weight:600}
+.score{font-size:60px;font-weight:700;margin:0;line-height:1.1;letter-spacing:-.02em}
+.zeile{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.zeile a{text-decoration:none}.zeile a:hover{text-decoration:underline}
+.knopfreihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer div{max-width:1180px;margin:auto;padding:26px 20px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .lesen{grid-template-columns:minmax(0,1fr);gap:18px}
+  .liste{position:static;max-height:none}
+  .liste summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .liste summary:after{content:"Lektionen ▾";font-size:13px;color:var(--muted);flex:none}
+  .liste[open] summary:after{content:"schließen ▴"}
+  .glossar{columns:1}
+  .regeln{grid-template-columns:minmax(0,1fr)}
+  .hinweis-tasten{display:none}
+}
+@media(max-width:600px){
+  .logo b{display:none}.switch a{padding:8px 11px;font-size:14px}.nav{gap:8px;padding:10px 16px}main{padding-left:16px;padding-right:16px}
+  article{border-radius:14px}pre{padding-top:40px}.cheat code{word-break:break-word}
+  .vergleich{grid-template-columns:1fr}
+  .tbl td:first-child{white-space:normal}
+  .unten .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--text:#1e1b2e;--text2:#3b3750;--muted:#6e6a80;--line:#e4e4ee;--soft:#f0f0f7;--chip:#e9e9f3;--accent:#6d4aff;--accent-text:#5b37f0;--tipp-bg:#eef0ff;--tipp:#6d4aff;--header:rgba(244,245,250,.92);--shadow:0 2px 10px rgba(30,27,46,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13121a;--card:#1c1b26;--text:#ecebf5;--text2:#cfcde0;--muted:#9c99b2;--line:#2e2c3d;--soft:#24232f;--chip:#24232f;--accent:#8f73ff;--accent-text:#b3a1ff;--tipp-bg:#221f3a;--tipp:#8f73ff;--header:rgba(19,18,26,.92);--shadow:0 2px 10px rgba(0,0,0,.35);--invert:#ecebf5;--invert-text:#13121a}}
+:root[data-theme="dark"]{--bg:#13121a;--card:#1c1b26;--text:#ecebf5;--text2:#cfcde0;--muted:#9c99b2;--line:#2e2c3d;--soft:#24232f;--chip:#24232f;--accent:#8f73ff;--accent-text:#b3a1ff;--tipp-bg:#221f3a;--tipp:#8f73ff;--header:rgba(19,18,26,.92);--shadow:0 2px 10px rgba(0,0,0,.35);--invert:#ecebf5;--invert-text:#13121a}
+
+.gesamt,.card,article,.quiz,.glossar,.cheat div,.faust li,.regeln div{border:0;box-shadow:var(--shadow);border-radius:16px}
+header{border-bottom:0}
+.switch{background:var(--card);box-shadow:var(--shadow)}.switch a.on{background:var(--accent);color:#fff}
+.icon-btn{border:0;box-shadow:var(--shadow)}
+.btn{border-radius:99px}.btn.akzent{color:#fff}
+.hero{padding:40px 0 10px}.hero h1{font-size:clamp(30px,4.6vw,46px)}
+.regeln{margin-top:24px}.regeln div{padding:16px 18px}.regeln p{font-size:15.5px}
+.tabs{display:flex;gap:6px;margin:30px 0 20px;background:var(--card);padding:6px;border-radius:14px;box-shadow:var(--shadow);overflow-x:auto;position:sticky;top:calc(var(--kopf,64px) + 8px);z-index:5}
+.tabs button{flex:1;white-space:nowrap;border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:10px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.panel{display:none}.panel.on{display:block;animation:ein .2s ease}
+.panel h2{display:none}.panel .sub{margin-bottom:18px}
+#cards{display:block}
+.karte-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.spalte{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px 12px 12px;border-top:6px solid var(--f)}
+.sp-kopf{padding:0 8px}
+.sp-kopf span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.sp-kopf h3{margin:2px 0 8px;font-size:19px}
+.sp-kopf .fort{margin-bottom:8px}
+.kachel{display:flex;gap:12px;align-items:center;padding:9px 8px;border-radius:11px;text-decoration:none;margin-top:2px}
+.kachel:hover{background:var(--soft)}
+.kachel .nr{flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13.5px;background:color-mix(in srgb,var(--f) 15%,transparent);color:var(--text)}
+.kachel.ok .nr{background:var(--f);color:#fff}
+.kachel b{display:block;font-size:14.5px;line-height:1.3;font-weight:600}.kachel small{color:var(--muted);font-size:12.5px}
+.stepper{display:flex;flex-direction:column;gap:12px;margin:0 auto 18px;max-width:880px}
+.st-teile{display:flex;gap:8px;flex-wrap:wrap}
+.st-teile a{font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:99px;text-decoration:none;background:var(--card);box-shadow:var(--shadow);color:var(--muted)}
+.st-teile a.on{background:var(--f);color:#fff}
+.st-punkte{display:flex;gap:6px;flex-wrap:wrap}
+.st-punkte a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:14px;background:var(--card);box-shadow:var(--shadow);color:var(--muted)}
+.st-punkte a.ok{color:var(--f)}
+.st-punkte a.on{background:var(--f);color:#fff}
+.lesen{grid-template-columns:minmax(0,1fr);max-width:880px;margin:auto}.liste{display:none}
+.krumen{max-width:880px;margin:auto}
+article .kopf span:first-child{color:var(--text)!important}
+.merke{background:var(--tipp-bg)}
+.cta{background:var(--accent);color:#fff}.cta .btn.akzent{background:#fff;color:var(--accent-text);border-color:#fff}
+@media(max-width:900px){.karte-grid{grid-template-columns:minmax(0,1fr)}}
+
+.hero{padding:26px 0 18px}.hero h1{font-size:clamp(26px,3.4vw,36px);margin:4px 0 6px}.hero p{font-size:16px}
+.hero.klein{padding-bottom:6px}
+.suche{margin-top:14px}.suche input{padding:11px 14px 11px 42px}.suche svg{top:14px;left:15px}
+.gesamt{padding:16px 18px}.gesamt .zahl{font-size:26px}.gesamt .t{margin:8px 0 12px}
+@media(min-width:901px){.hero-grid{grid-template-columns:minmax(0,1fr) 300px}}
+.st-nr{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--f)}
+.punkte{list-style:none;padding:0;margin:0 0 12px;font-size:14px;display:grid;gap:5px}
+.punkte li{padding-left:22px;position:relative;line-height:1.4}
+.punkte li:before{content:"✓";position:absolute;left:0;color:var(--f);font-weight:700}
+.mini-l a,.d-lek a{display:flex;gap:9px;align-items:flex-start;padding:6px 7px;border-radius:9px;text-decoration:none;font-size:14px;line-height:1.35}
+.mini-l a:hover,.d-lek a:hover{background:var(--soft)}
+.mini-l i,.d-lek i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--f) 15%,transparent)}
+.mini-l a.ok i,.d-lek a.ok i{background:var(--f);color:#fff}
+.d-lek b{display:block;font-weight:600}.d-lek small{color:var(--muted);font-size:12.5px}
+.detail{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:24px 26px;border-top:6px solid var(--f)}
+.detail h3{font-size:clamp(22px,2.6vw,28px);margin:4px 0 6px;line-height:1.2}
+.d-kurz{color:var(--text2);margin:0 0 14px;font-size:16px}
+.detail .punkte{grid-template-columns:1fr 1fr;gap:8px 18px;margin-bottom:16px}
+.d-lek{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;border-top:1px solid var(--line);padding-top:12px}
+.d-fuss{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}.d-fuss .fort{flex:1;min-width:200px;margin:0}
+#v-nachschlagen .tabs{margin-top:16px}
+@media(max-width:900px){.detail .punkte,.d-lek{grid-template-columns:minmax(0,1fr)}.detail{padding:20px}}
+@media(max-width:600px){.switch a{padding:8px 8px;font-size:13.5px}}
+
+.kreis{display:grid;grid-template-columns:400px minmax(0,1fr);gap:26px;align-items:center}
+.kreis svg{width:100%;height:auto;display:block}
+.kreis .seg{cursor:pointer;transition:opacity .15s}
+.kreis .seg path{transition:fill-opacity .2s}
+.kreis .seg:hover path{fill-opacity:.55}
+.kreis .seg.on path{fill-opacity:1}
+.kreis text{font-family:inherit;pointer-events:none}
+.kreis .unter{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 0}
+@media(max-width:900px){.kreis{grid-template-columns:minmax(0,1fr)}.kreis>div:first-child{max-width:360px;margin:auto}}
+
+#gesamt{display:none}
+#v-uebersicht .eyebrow{display:none}
+@media(min-width:901px){#v-uebersicht .hero-grid>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:32px;align-items:center}
+ #v-uebersicht .hero h1,#v-uebersicht .hero p{grid-column:1}#v-uebersicht .suche{grid-column:2;grid-row:1/span 2;margin:0;max-width:none}}
+.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+.hero{padding:22px 0 14px}.suche{max-width:520px}
+.kreis{grid-template-columns:380px minmax(0,1fr)}
+.fz{font-size:14px;text-align:center;margin:8px 0 0;color:var(--muted)}.fz a{color:var(--accent-text);font-weight:600}
+.def{margin:8px 0 12px;padding:14px 18px;border-radius:12px;background:var(--tipp-bg);font-size:18px;font-weight:700;line-height:1.4;border-left:5px solid var(--f)}
+.bsp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.bsp>div{border-radius:12px;padding:12px 14px;font-size:14px}.bsp .schlecht{background:var(--bad-bg)}.bsp .gut{background:var(--ok-bg)}
+.bsp p{margin:4px 0;font-weight:600;font-size:14.5px}.bsp small{color:var(--text2);font-size:13.5px}
+.regeln3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.regeln3 div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.35}
+.regeln3 b{display:block;color:var(--f);font-size:20px;line-height:1.2}
+.check{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px;font-size:14.5px}
+.check li{padding-left:28px;position:relative}
+.check li:before{content:"?";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--f);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.d-h{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;margin:4px 0 8px}
+.mini-lek{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.mini-lek a{font-size:13.5px;font-weight:600;text-decoration:none;background:var(--soft);padding:6px 12px;border-radius:99px}
+.mini-lek a.ok{color:var(--ok)}
+@media(max-width:900px){.bsp,.regeln3{grid-template-columns:minmax(0,1fr)}.kreis{grid-template-columns:minmax(0,1fr)}}
+
+.tour-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}.dots button{width:28px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0}.dots button.on{background:var(--f)}
+.tour-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.folie{min-height:270px}
+.folie .gross{font-size:19px;line-height:1.5;color:var(--text2);margin:6px 0 14px}
+.sprechblase{background:var(--soft);border-radius:14px 14px 14px 4px;padding:10px 14px;display:inline-block;margin:4px 0;font-weight:600}
+.sprechblase.du{background:var(--tipp-bg);border-radius:14px 14px 4px 14px}
+
+/* Bewertungs-Marken statt Emojis */
+.wert{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 8px;border-radius:99px;margin-right:4px;vertical-align:1px}
+.wert.schlecht{background:var(--bad-bg);color:var(--bad)}.wert.mittel{background:var(--warn-bg);color:#9a6400}.wert.gut{background:var(--ok-bg);color:var(--ok)}
+.r-ok{color:var(--ok)}.r-bad{color:var(--bad)}
+.vergleich .schlecht>b,.bsp .schlecht>b{color:var(--bad)}.vergleich .gut>b,.bsp .gut>b{color:var(--ok)}
+
+/* Suche als Aufklappliste */
+.suche{z-index:8}
+#treffer{position:absolute;left:0;right:0;top:calc(100% + 6px);margin:0;max-width:none;z-index:20;max-height:min(60vh,420px);overflow:auto;border-radius:14px}
+#treffer:not(:empty){background:var(--card);box-shadow:0 12px 36px rgba(30,27,46,.18);padding:8px}
+#treffer .treffer{margin:0 0 6px;border:0;background:var(--soft)}#treffer .treffer:last-child{margin:0}
+#treffer .treffer:hover{background:var(--chip)}#treffer .sub{margin:6px 8px}
+/* Tastatur-Fokus im Kreis sichtbar */
+.kreis .seg:focus{outline:none}
+.kreis .seg:focus-visible path,.kreis .seg:focus-visible circle{stroke:var(--text);stroke-width:3}
+.fz .link{background:none;border:0;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer}
+
+/* Kleine Bildschirme */
+.tour-kopf{flex-wrap:wrap;row-gap:8px}
+@media(max-width:600px){.tour-kopf .dots{order:-1;width:100%}}
+@media(max-width:360px){.nav{gap:6px;padding:10px 12px}.switch{padding:3px}.switch a{padding:7px 7px;font-size:13px}.icon-btn{width:36px;height:36px}main{padding-left:12px;padding-right:12px}}
+
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#lernen"><span>M</span><b>Mom Test Lernhub</b></a><div class="sp"></div>
+  <nav class="switch" aria-label="Bereich"><a href="#lernen" id="l-lernen">Lernen</a><a href="#quiz" id="l-quiz">Quiz</a></nav>
+  <button class="icon-btn" id="thema" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">◐</button>
+</div></header>
+
+<main>
+  <noscript><p style="padding:40px 0">Bitte aktiviere JavaScript, um den Lernhub zu nutzen.</p></noscript>
+
+  <!-- ===== LERNBEREICH: Übersicht ===== -->
+  <section class="view" id="v-uebersicht">
+    <div class="hero hero-grid">
+      <div>
+        <div class="eyebrow">Lernbereich</div>
+        <h1>The Mom Test, kompakt auf Deutsch.</h1>
+        <p>Alle Inhalte aus Rob Fitzpatricks Buch über Kundengespräche: in 20 Lektionen mit Beispielen, Dialogen und Übungen. Dein Fortschritt wird automatisch gespeichert.</p>
+        <div class="suche">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="such" type="search" placeholder="Suchen, z. B. Fluff oder Zombie …" autocomplete="off" aria-label="Lektionen durchsuchen">
+        </div>
+        <div id="treffer" aria-live="polite"></div>
+      </div>
+      <div class="gesamt" id="gesamt"></div>
+    </div>
+    <div class="regeln"><div><b>Regel 1</b><p>Sprich über ihr Leben, nicht über deine Idee.</p></div><div><b>Regel 2</b><p>Frag nach konkreter Vergangenheit, nicht nach Meinungen über die Zukunft.</p></div><div><b>Regel 3</b><p>Rede weniger, hör mehr zu.</p></div></div>
+    <h2 id="s-inhalt">Die drei Teile</h2><p class="sub">Das Buch in drei Lernpfaden. Am besten in der Reihenfolge lesen.</p>
+    <div class="grid" id="cards"></div>
+    <h2 id="s-fragen">Fragen-Spickzettel</h2><p class="sub">Acht Fragen, die den Mom Test bestehen, und was du damit herausfindest.</p>
+    <div class="cheat" id="cheat"></div>
+    <h2 id="s-regeln">Die Faustregeln des Buchs</h2><p class="sub">Alle Kernsätze aus dem Buch, sinngemäß übersetzt.</p>
+    <ol class="faust" id="faust"></ol>
+    <h2 id="s-glossar">Glossar</h2><p class="sub">Begriffe kurz erklärt. Zum Aufklappen anklicken.</p>
+    <div class="glossar" id="glossar"></div>
+    <div class="cta"><h3>Bereit? Teste dein Wissen im Quiz.</h3><a class="btn akzent" href="#quiz">Zum Quiz →</a></div>
+  </section>
+
+  <!-- ===== LERNBEREICH: Lektion ===== -->
+  <section class="view" id="v-lektion"></section>
+
+  <!-- ===== QUIZBEREICH ===== -->
+  <section class="view" id="v-quiz">
+    <div class="hero"><div class="eyebrow">Quizbereich</div><h1>Teste dein Wissen.</h1>
+      <p>Wähle ein Wissensquiz oder den Fragen-Trainer. Nach jeder Antwort bekommst du eine Erklärung und einen Link zur passenden Lektion.</p></div>
+    <div class="quiz" id="q"></div>
+  </section>
+</main>
+
+<footer><div>
+  <span>Inoffizielle, sinngemäße Zusammenfassung von „The Mom Test“ (Rob Fitzpatrick, 2013). Ersetzt nicht das Buch.</span>
+  <span>Zum Buch: <a href="https://www.momtestbook.com/" target="_blank" rel="noopener">momtestbook.com ↗</a></span>
+</div></footer>
+
+<script>
+// Grunddaten: die vier Themen des Lernhubs, Quiz, Fragen-Spickzettel, Faustregeln
+const KURSE = [
+  { id: "grund", titel: "Der Mom Test", frage: "Was ist der Mom Test?", level: "Einleitung & Kapitel 1", farbe: "#6d4aff",
+    kurz: "Menschen sagen dir aus Höflichkeit nicht die Wahrheit über deine Idee. Mit den richtigen Fragen musst du sie gar nicht danach fragen.",
+    punkte: ["Über ihr Leben reden, nicht über deine Idee", "Konkrete Vergangenheit statt Meinungen über die Zukunft", "Weniger reden, mehr zuhören"] },
+  { id: "kunden", titel: "An Kunden herankommen", frage: "Wie gehe ich an Kunden heran?", level: "Kapitel 4, 6 & 7", farbe: "#e8590c",
+    kurz: "Wähle eine konkrete Zielgruppe, finde sie dort, wo sie sich aufhält, und halte die Gespräche locker.",
+    punkte: ["Enge Zielgruppe: ein Wer-Wo-Paar", "Kalt starten, dann über Empfehlungen weiter", "Anfrage: Vision, Framing, Weakness, Pedestal, Ask", "Locker reden statt Interview"] },
+  { id: "fragen", titel: "Gute Fragen stellen", frage: "Was sind gute Fragen?", level: "Kapitel 1–3", farbe: "#3b5bdb",
+    kurz: "Frag nach Fakten aus ihrem Alltag. Erkenne Komplimente, Fluff und Ideen und grabe tiefer.",
+    punkte: ["Vergangenheit statt „Würdest du …?“", "Komplimente ignorieren, Fluff verankern, unter Ideen graben", "Nicht pitchen", "Vor mindestens einer Frage Angst haben"] },
+  { id: "prozess", titel: "Der Prozess", frage: "Wie sieht ein guter Prozess aus?", level: "Kapitel 5 & 8", farbe: "#0c8a5f",
+    kurz: "Vorbereiten, Gespräch führen, um Commitment bitten, im Team auswerten und wiederholen.",
+    punkte: ["Vorher: deine 3 großen Fragen", "Währenddessen: wörtliche Notizen", "Am Ende: Commitment in Zeit, Reputation oder Geld", "Danach: im Team auswerten"] }
+];
+
+// richtig = Index in "antworten". Normale Fragen werden gemischt, Trainer-Fragen (fest: true) nicht.
+// lektion = Index der passenden Lektion zum Nachlesen
+const BESTEHT = ["Besteht den Mom Test", "Fällt durch"];
+const QUIZ = [
+  // ---- Teil 1: Gute Gespräche ----
+  { kurs: "grund", lektion: 0, frage: "Warum sind schlechte Kundengespräche laut Buch sogar gefährlicher als gar keine?",
+    antworten: ["Sie liefern falsche Bestätigung und lassen dich überzeugt in die falsche Richtung laufen", "Sie kosten zu viel Geld", "Kunden sind danach verärgert und kaufen nie", "Sie verraten deine Idee an die Konkurrenz"],
+    richtig: 0, erklaerung: "Das Hauptproblem sind falsche Positive: Du hörst „tolle Idee!“, fühlst dich bestätigt und investierst Monate in etwas, das niemand kauft." },
+  { kurs: "grund", lektion: 1, frage: "Welche der folgenden ist KEINE der drei Regeln des Mom Tests?",
+    antworten: ["Stell deine Idee möglichst früh und ausführlich vor", "Sprich über ihr Leben statt über deine Idee", "Frag nach konkreten Situationen in der Vergangenheit statt nach Meinungen über die Zukunft", "Rede weniger und hör mehr zu"],
+    richtig: 0, erklaerung: "Die drei Regeln: über ihr Leben reden, nach konkreter Vergangenheit fragen, weniger reden. Deine Idee früh vorzustellen ist genau das, was die Daten verfälscht." },
+  { kurs: "grund", lektion: 1, frage: "Woher hat der Mom Test seinen Namen?",
+    antworten: ["Gute Fragen sind so gestellt, dass dich sogar deine Mutter nicht anlügen kann", "Man soll Ideen zuerst an der eigenen Familie testen", "Der Autor hat die Methode mit seiner Mutter entwickelt", "Die Zielgruppe des Buchs sind Eltern"],
+    richtig: 0, erklaerung: "Deine Mutter will dich schützen und lobt deine Idee. Wenn deine Fragen selbst bei ihr ehrliche, brauchbare Antworten liefern, bestehen sie den Test." },
+  { kurs: "fragen", lektion: 1, frage: "Ein Gesprächspartner sagt: „Ich würde das definitiv kaufen.“ Was ist das?",
+    antworten: ["Fluff: eine Zukunftsaussage, die nichts kostet", "Ein Commitment", "Ein verlässliches Kaufsignal", "Ein Feature-Wunsch"],
+    richtig: 0, erklaerung: "„Ich würde …“ ist hypothetisch und zukunftsbezogen. Das ist Fluff. Verankere es mit Fragen nach der Vergangenheit: „Wann hattest du das Problem zuletzt? Was hast du da getan?“" },
+  { kurs: "fragen", lektion: 1, frage: "Welche drei Arten schlechter Daten nennt das Buch?",
+    antworten: ["Komplimente, Fluff und Ideen", "Lügen, Übertreibungen und Gerüchte", "Zahlen, Meinungen und Fakten", "Beschwerden, Lob und Fragen"],
+    richtig: 0, erklaerung: "Komplimente ignorieren, Fluff verankern, unter Ideen graben. So lautet die Kurzformel aus Kapitel 2." },
+  { kurs: "fragen", lektion: 1, frage: "Was machst du am besten, wenn du ein Kompliment für deine Idee bekommst?",
+    antworten: ["Es ignorieren bzw. abwehren und zurück zu Fakten über ihr Verhalten lenken", "Es notieren und dem Team als Erfolg melden", "Nach einer Begründung für das Lob fragen und dann pitchen", "Sofort einen Preis nennen"],
+    richtig: 0, erklaerung: "Komplimente sind wertlos, weil sie nichts kosten. Lenk freundlich zurück: „Danke! Wie machst du das denn heute?“" },
+  { kurs: "fragen", lektion: 2, frage: "Ein Kunde wünscht sich ein bestimmtes Feature. Was solltest du tun?",
+    antworten: ["Nach der Motivation dahinter fragen: Was würde dir das ermöglichen?", "Es sofort auf die Roadmap setzen", "Es ignorieren, Kunden wissen nicht, was sie wollen", "Ihn fragen, wie viel er dafür zahlen würde"],
+    richtig: 0, erklaerung: "Kunden kennen ihre Probleme gut, aber nicht die beste Lösung. Grab unter den Wunsch: Warum willst du das? Wie kommst du heute ohne aus?" },
+  { kurs: "fragen", lektion: 3, frage: "Mitten im Gespräch merkst du, dass du angefangen hast zu pitchen. Was empfiehlt das Buch?",
+    antworten: ["Dich kurz entschuldigen und zurück zu ihrem Thema lenken", "Den Pitch zu Ende bringen, sonst wirkt es unprofessionell", "Das Gespräch abbrechen und neu ansetzen", "Nach einem Kompliment fragen, um die Stimmung zu retten"],
+    richtig: 0, erklaerung: "Passiert jedem. Einfach zugeben („Sorry, ich bin in den Pitch-Modus gerutscht“) und zurück zu dem, was die Person erzählt hat." },
+  { kurs: "fragen", lektion: 4, frage: "Was bedeutet „Look before you zoom“?",
+    antworten: ["Erst prüfen, ob ein Problem überhaupt wichtig ist, bevor du dich darauf stürzt", "Erst die Konkurrenz analysieren, dann das Produkt", "Erst Screenshots zeigen, dann Details erklären", "Erst ein großes Meeting, dann kleine Gespräche"],
+    richtig: 0, erklaerung: "Wer zu früh auf ein Problem zoomt, bekommt Antworten über ein Problem, das der Person vielleicht egal ist. Erst das große Bild, dann Details." },
+  { kurs: "fragen", lektion: 4, frage: "Wie solltest du dich gegenüber deinen Fragen fühlen?",
+    antworten: ["Vor mindestens einer Frage pro Gespräch solltest du Angst haben", "Alle Fragen sollten sich angenehm anfühlen", "Du solltest die Antworten vorher kennen", "Schwierige Fragen gehören nur in spätere Gespräche"],
+    richtig: 0, erklaerung: "Die beängstigenden Fragen sind meist die wichtigsten, weil ihre Antwort dein Geschäftsmodell kippen könnte. Genau deshalb musst du sie stellen." },
+  { kurs: "kunden", lektion: 5, frage: "Woran erkennst du, dass ein Gespräch zu formell ist?",
+    antworten: ["Es fühlt sich an, als würde die Person dir einen Gefallen tun", "Es dauert weniger als zehn Minuten", "Es findet im Café statt", "Du hast keine Präsentation dabei"],
+    richtig: 0, erklaerung: "Lockere Gespräche sind ehrlicher und günstiger. Wenn es sich wie ein Gefallen anfühlt, ist es zu formell." },
+  // ---- Teil 2: Commitment & Kontakte ----
+  { kurs: "prozess", lektion: 2, frage: "Welche drei „Währungen“ für Commitment nennt das Buch?",
+    antworten: ["Zeit, Reputation und Geld", "Lob, Likes und Empfehlungen", "Daten, Feedback und Ideen", "Verträge, Rabatte und Gutscheine"],
+    richtig: 0, erklaerung: "Echtes Interesse zeigt sich darin, dass jemand etwas aufgibt: Zeit (nächstes Treffen, Testphase), Reputation (Intro zum Chef) oder Geld (Vorbestellung, Anzahlung)." },
+  { kurs: "prozess", lektion: 3, frage: "Ein Meeting endet mit: „Sieht super aus, sag Bescheid, wenn es fertig ist.“ Wie bewertest du das?",
+    antworten: ["Hinhalten ohne Commitment, ein Kandidat für einen Zombie-Lead", "Klarer Erfolg", "Ein Vorvertrag", "Ein Reputations-Commitment"],
+    richtig: 0, erklaerung: "Freundlich, aber ohne nächsten Schritt. Frag nach etwas Konkretem: einem Test, einem Treffen mit dem Team oder einer Vorbestellung." },
+  { kurs: "prozess", lektion: 3, frage: "Wann ist ein Lead laut Buch erst ein „echter“ Lead?",
+    antworten: ["Wenn du ihm eine konkrete Chance gegeben hast, dich abzulehnen", "Wenn er deine Idee gelobt hat", "Wenn er seine E-Mail-Adresse hinterlassen hat", "Wenn er dich auf LinkedIn hinzugefügt hat"],
+    richtig: 0, erklaerung: "Erst wenn du um ein Commitment gebeten hast, weißt du, woran du bist. Eine klare Absage ist wertvoller als ein ewiges „vielleicht“." },
+  { kurs: "prozess", lektion: 3, frage: "Welches Meeting-Ende ist das beste Zeichen?",
+    antworten: ["„Kann ich den Prototyp kaufen?“", "„Ich liebe es!“", "„Ich kenne ein paar Leute, die das interessieren könnte.“", "„Ich würde das sofort nutzen.“"],
+    richtig: 0, erklaerung: "Wer Geld für etwas Unfertiges ausgeben will, zeigt das stärkste Commitment. Die anderen Antworten kosten die Person nichts." },
+  { kurs: "prozess", lektion: 4, frage: "Was gehört NICHT zu den Merkmalen eines Early Evangelists?",
+    antworten: ["Lobt deine Idee besonders begeistert", "Hat das Problem", "Hat Budget, um es zu lösen", "Hat sich schon eine Behelfslösung gebastelt"],
+    richtig: 0, erklaerung: "Early Evangelists haben das Problem, wissen davon, haben Budget und basteln bereits an einer eigenen Lösung. Begeistertes Lob ist kein Kriterium." },
+  { kurs: "kunden", lektion: 2, frage: "Was ist das eigentliche Ziel kalter Gespräche (Cold Calls, kalte E-Mails)?",
+    antworten: ["Irgendwann keine mehr führen zu müssen, weil du über Empfehlungen an Leute kommst", "Möglichst viele Verkäufe sofort abzuschließen", "Die eigene Idee bekannt zu machen", "Die Konkurrenz auszuspionieren"],
+    richtig: 0, erklaerung: "Kalte Kontakte sind mühsam. Mit jedem Gespräch, das du gut führst, bekommst du Intros, und warme Gespräche werden zur Regel." },
+  { kurs: "kunden", lektion: 4, frage: "Wofür steht die Anfrage-Struktur „Vision, Framing, Weakness, Pedestal, Ask“?",
+    antworten: ["Für eine Gesprächsanfrage: Ziel, Stand, Wissenslücke, Wertschätzung, konkrete Bitte", "Für einen Verkaufspitch", "Für die Gliederung eines Businessplans", "Für die Auswertung von Notizen"],
+    richtig: 0, erklaerung: "Du sagst, was du verbessern willst, wo du stehst, wobei du Hilfe brauchst, warum gerade diese Person helfen kann, und bittest konkret um ein Gespräch." },
+  { kurs: "kunden", lektion: 4, frage: "Wie viele Gespräche brauchst du?",
+    antworten: ["So viele, bis du nichts Neues mehr hörst", "Genau 100", "Eins pro Feature", "Mindestens 50, bevor du anfängst zu bauen"],
+    richtig: 0, erklaerung: "Es gibt keine feste Zahl. Sobald sich die Antworten wiederholen und dich nichts mehr überrascht, hast du für diese Frage genug gelernt." },
+  // ---- Teil 3: Zielgruppe & Prozess ----
+  { kurs: "kunden", lektion: 0, frage: "Was bedeutet „Startups verhungern nicht, sie ertrinken“?",
+    antworten: ["Sie scheitern eher an zu vielen Möglichkeiten und fehlendem Fokus als an zu wenigen", "Sie scheitern an zu viel Investorengeld", "Sie bekommen zu viele Bewerbungen", "Sie haben zu viele Kunden auf einmal"],
+    richtig: 0, erklaerung: "Zu viele Zielgruppen, Ideen und Optionen. Ohne klaren Fokus wird alles verwaschen. Deshalb musst du ein konkretes Kundensegment wählen." },
+  { kurs: "kunden", lektion: 0, frage: "Du hörst in jedem Gespräch völlig andere Probleme. Was ist wahrscheinlich die Ursache?",
+    antworten: ["Dein Kundensegment ist zu breit", "Du hast zu wenige Gespräche geführt", "Deine Idee ist perfekt", "Die Leute lügen dich an"],
+    richtig: 0, erklaerung: "Wenn sich keine wiederkehrenden Probleme und Ziele zeigen, ist die Zielgruppe noch nicht spezifisch genug." },
+  { kurs: "kunden", lektion: 1, frage: "Was ist ein „Wer-Wo-Paar“?",
+    antworten: ["Eine Zielgruppe, die so konkret ist, dass du weißt, wo du sie findest", "Ein Gründerteam aus zwei Personen", "Eine Kombination aus Produkt und Preis", "Ein Interviewer mit Protokollant"],
+    richtig: 0, erklaerung: "Ein gutes Segment ist nicht nur „wer“, sondern auch „wo“: Wenn du nicht weißt, wo du diese Leute triffst, ist es noch zu ungenau." },
+  { kurs: "prozess", lektion: 0, frage: "Was solltest du vor jedem Gespräch klar haben?",
+    antworten: ["Deine 3 großen Fragen und welches Commitment du dir wünschst", "Eine fertige Präsentation", "Einen Vertrag zum Unterschreiben", "Die Antworten, die du hören willst"],
+    richtig: 0, erklaerung: "Wenn du nicht weißt, was du lernen willst, brauchst du das Gespräch gar nicht zu führen." },
+  { kurs: "prozess", lektion: 1, frage: "Was solltest du in deinen Notizen möglichst festhalten?",
+    antworten: ["Wörtliche Zitate, ergänzt um Kürzel für Gefühle, Probleme, Ziele usw.", "Nur deine eigene Interpretation", "Nur Zahlen", "Nichts, Notizen stören das Gespräch"],
+    richtig: 0, erklaerung: "Exakte Zitate verhindern, dass du später hineinliest, was du hören wolltest. Kürzel helfen beim schnellen Auswerten." },
+  { kurs: "prozess", lektion: 5, frage: "Was ist der „Lern-Engpass“ (Learning Bottleneck)?",
+    antworten: ["Nur eine Person im Team führt die Gespräche und alle anderen müssen ihr glauben", "Zu wenig Zeit zum Lesen", "Ein zu langsamer Server", "Zu viele Gesprächspartner auf einmal"],
+    richtig: 0, erklaerung: "Kundenwissen muss im ganzen Team ankommen. Alle sollten mitmachen, Notizen sollten geteilt und gemeinsam ausgewertet werden." },
+  { kurs: "prozess", lektion: 6, frage: "Welches ist ein Warnsignal, dass du Gespräche falsch führst?",
+    antworten: ["Eine überraschende Antwort hat nichts an deinen Plänen geändert", "Du hattest Angst vor einer deiner Fragen", "Das Gespräch war kurz und locker", "Die Person hat dich weiterempfohlen"],
+    richtig: 0, erklaerung: "Wer überrascht wird und trotzdem nichts ändert, hört nicht wirklich zu. Die anderen drei Punkte sind gute Zeichen." },
+
+  // ---- Fragen-Trainer: Besteht die Frage den Mom Test? ----
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Würdest du eine App kaufen, die deine Rezepte organisiert?“", antworten: BESTEHT, richtig: 1,
+    erklaerung: "Hypothetisch und zukunftsbezogen. Höfliche Menschen sagen Ja, ohne es zu meinen. Besser: „Wie organisierst du deine Rezepte heute?“" },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Wann ist dir das zuletzt passiert? Erzähl mal, wie das ablief.“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Konkrete Vergangenheit statt Meinung. Die Antwort zeigt dir echtes Verhalten." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Findest du die Idee gut?“", antworten: BESTEHT, richtig: 1,
+    erklaerung: "Fragt nach einer Meinung zu deiner Idee. Ob sie gut ist, entscheidet der Markt, nicht ein höflicher Gesprächspartner." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Was hast du schon ausprobiert, um das zu lösen?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Zeigt, ob das Problem wichtig genug ist. Wer noch nie nach einer Lösung gesucht hat, wird auch deine nicht kaufen." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Wie viel würdest du dafür bezahlen?“", antworten: BESTEHT, richtig: 1,
+    erklaerung: "Eine Zahl wirkt präzise, ist aber genauso hypothetisch. Besser: „Was gibst du heute dafür aus?“" },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Wie gehst du aktuell damit um?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Zeigt die heutige Lösung und was sie kostet. Daraus ergibt sich ein realistischer Preisanker." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Warum machst du dir überhaupt die Mühe damit?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Führt vom vermuteten zum echten Problem und zeigt die Motivation dahinter." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 1, frage: "„Machst du normalerweise einen Wochenplan fürs Essen?“", antworten: BESTEHT, richtig: 1,
+    erklaerung: "„Normalerweise“ lädt zu Fluff ein: Man beschreibt sein Idealbild. Besser: „Was hast du letzte Woche gekocht? Wie hast du das geplant?“" },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Was bedeutet das für dich, wenn das passiert? Welche Folgen hat es?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Trennt Probleme, für deren Lösung man zahlt, von bloßen Ärgernissen, mit denen man leben kann." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Aus welchem Budget wird so etwas bei euch bezahlt?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Besonders im B2B-Bereich wichtig: Wer hat das Budget, wer entscheidet, wie läuft ein Kauf ab?" },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Könntest du dir vorstellen, so etwas zu nutzen?“", antworten: BESTEHT, richtig: 1,
+    erklaerung: "„Könntest du dir vorstellen …“ ist eine typische Fluff-Frage. Vorstellen kann man sich fast alles." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Mit wem sollte ich noch darüber sprechen?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Damit endet idealerweise jedes Gespräch. So bekommst du warme Intros statt kalter Kontakte." },
+  { typ: "trainer", fest: true, kurs: "fragen", lektion: 0, frage: "„Gibt es noch etwas, das ich hätte fragen sollen?“", antworten: BESTEHT, richtig: 0,
+    erklaerung: "Fängt Themen auf, an die du nicht gedacht hast. Oft kommt hier das Wichtigste." },
+  { typ: "trainer", fest: true, kurs: "grund", lektion: 1, frage: "„Würdest du die App öfter nutzen, wenn sie kostenlos wäre?“", antworten: BESTEHT, richtig: 1,
+    erklaerung: "Hypothetisch und auf die Zukunft bezogen. Die Antwort ist fast immer ein freundliches Ja und sagt nichts aus." }
+];
+
+// Fragen-Spickzettel: gute Fragen mit Begründung
+const BEFEHLE = [
+  { befehl: "„Wann ist das zuletzt passiert? Erzähl mal.“", text: "Holt konkrete Vergangenheit statt Meinungen. Noch besser: zeigen lassen." },
+  { befehl: "„Warum machst du dir die Mühe?“", text: "Führt vom oberflächlichen zum echten Problem." },
+  { befehl: "„Was sind die Folgen davon?“", text: "Zeigt, ob das Problem Geld wert ist oder nur nervt." },
+  { befehl: "„Was hast du schon ausprobiert?“", text: "Keine Suche nach Lösungen heißt: kein Kauf deiner Lösung." },
+  { befehl: "„Wie löst du das heute?“", text: "Zeigt die aktuelle Behelfslösung und was sie kostet." },
+  { befehl: "„Woher kommt das Geld dafür?“", text: "Wer hat Budget, wer entscheidet, wie wird gekauft?" },
+  { befehl: "„Mit wem sollte ich noch sprechen?“", text: "Bringt dir Empfehlungen und warme Kontakte." },
+  { befehl: "„Was hätte ich noch fragen sollen?“", text: "Fängt auf, woran du nicht gedacht hast." }
+];
+
+// Faustregeln aus dem Fazit des Buchs (sinngemäß übersetzt)
+const FAUSTREGELN = [
+  "Kundengespräche sind von Natur aus schlecht. Es ist deine Aufgabe, sie gut zu machen.",
+  "Meinungen sind wertlos.",
+  "Alles, was die Zukunft betrifft, ist eine zu optimistische Lüge.",
+  "Menschen lügen dich an, wenn sie glauben, dass du es hören willst.",
+  "Menschen kennen ihre Probleme, aber nicht die Lösungen dafür.",
+  "Solange du ihre Ziele nicht kennst, tappst du im Dunkeln.",
+  "Manche Probleme sind nicht wirklich wichtig.",
+  "Wer nie nach einer Lösung gesucht hat, wird auch deine nicht kaufen.",
+  "Zuschauen zeigt die echten Probleme, nicht die, die der Kunde vermutet.",
+  "Menschen hören auf zu lügen, wenn du nach Geld fragst.",
+  "Kaum jemand nennt dir einen Preis, aber viele zeigen dir, was es ihnen wert ist.",
+  "Menschen wollen helfen. Gib ihnen einen Anlass dazu.",
+  "Komplimente sind wertlos.",
+  "Komplimente ignorieren, Fluff verankern, unter Ideen graben.",
+  "Vor mindestens einer Frage pro Gespräch solltest du Angst haben.",
+  "Zu erfahren, dass die Idee falsch ist, ist kein Misserfolg, sondern Lernen.",
+  "Je mehr du redest, desto schlechter läuft es.",
+  "Fühlt es sich wie ein Gefallen an, ist es zu formell.",
+  "Verrate so wenig wie möglich über deine Idee.",
+  "Ein Lead ist erst echt, wenn er dich konkret ablehnen konnte.",
+  "Je mehr jemand aufgibt, desto ernster kannst du seine netten Worte nehmen.",
+  "Rede weiter, bis du nichts Neues mehr hörst.",
+  "Keine wiederkehrenden Probleme? Dann ist dein Segment zu breit.",
+  "Gute Kundensegmente sind Wer-Wo-Paare.",
+  "Startups verhungern nicht, sie ertrinken.",
+  "Notizen sind nutzlos, wenn du sie nie anschaust.",
+  "Weißt du nicht, was du lernen willst, lass das Gespräch bleiben."
+];
+
+function kursName(id) { const k = KURSE.find(k => k.id === id); return k ? k.titel : ""; }
+function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+</script>
+<script>
+// Lerninhalte nach den vier Themen der Übersicht. Jede Lektion: titel, kap (Kapitel im Buch), min, kurz, inhalt (HTML), merke, probier
+const LEKTIONEN = {
+grund: [
+{
+titel: "Worum geht es im Buch?", kap: "Einleitung", min: 4,
+kurz: "Warum fast alle Kundengespräche schiefgehen und warum das nicht die Schuld der Kunden ist.",
+inhalt: `
+<p><b>The Mom Test</b> von Rob Fitzpatrick (2013) ist ein kurzes, sehr praktisches Buch. Es beantwortet eine Frage: <b>Wie spreche ich mit Kunden, damit ich die Wahrheit erfahre, obwohl alle nett zu mir sein wollen?</b></p>
+<p>Fitzpatrick vergleicht Kundengespräche mit einer Ausgrabung. Die Wahrheit liegt irgendwo im Boden, aber sie ist zerbrechlich. Mit jedem groben Werkzeug, also mit jeder schlechten Frage, machst du ein Stück davon kaputt.</p>
+<h4>Das eigentliche Problem: falsche Bestätigung</h4>
+<p>Schlechte Gespräche sind nicht einfach nutzlos, sie sind <b>gefährlich</b>. Du hörst „Klingt toll!“ und „Das würde ich sofort nutzen!“, fühlst dich bestätigt und steckst Monate in ein Produkt, das am Ende niemand kauft. Das Buch nennt das <b>falsche Positive</b>.</p>
+<div class="tipp"><b>Der Kerngedanke:</b> Es ist nicht die Aufgabe der Kunden, dir die Wahrheit zu sagen. Es ist deine Aufgabe, sie herauszufinden, und zwar mit Fragen, bei denen Lügen gar nicht erst möglich sind.</div>
+<h4>Für wen das Buch ist</h4>
+<ul>
+<li>Gründer und Gründerinnen, die eine Idee prüfen wollen</li>
+<li>Produktmanager, Designer und Entwickler, die etwas Neues bauen</li>
+<li>Alle, die verkaufen oder herausfinden müssen, was Kunden wirklich brauchen</li>
+</ul>
+<p>Die Methode funktioniert für B2B und B2C, für Software, Dienstleistungen und physische Produkte gleichermaßen.</p>
+<h4>Aufbau des Buchs</h4>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Kapitel</th><th>Inhalt</th><th>Thema im Lernhub</th></tr>
+<tr><td>1–4</td><td>Gute Fragen stellen, schlechte Daten erkennen, wichtige Fragen finden, locker bleiben</td><td>Gute Fragen stellen · An Kunden herankommen</td></tr>
+<tr><td>5–6</td><td>Commitment einfordern, Gesprächspartner finden</td><td>Der Prozess · An Kunden herankommen</td></tr>
+<tr><td>7–8</td><td>Zielgruppe wählen, den Prozess im Team organisieren</td><td>An Kunden herankommen · Der Prozess</td></tr>
+</table></div>`,
+merke: ["Schlechte Kundengespräche liefern falsche Bestätigung. Das ist schlimmer als gar keine Daten.", "Niemand ist verpflichtet, dir die Wahrheit zu sagen. Du musst sie mit den richtigen Fragen herausholen.", "Die Methode gilt für jede Art von Produkt und Kundschaft."],
+probier: "Erinnere dich an das letzte Mal, als jemand deine Idee (oder ein Projekt) gelobt hat. Hat die Person danach irgendetwas getan, also Zeit, Geld oder einen Kontakt investiert? Wenn nicht, war es vermutlich nur Höflichkeit."
+},
+{
+titel: "Die drei Regeln des Mom Tests", kap: "Kapitel 1", min: 6,
+kurz: "Selbst deine Mutter kann dich nicht anlügen, wenn du die richtigen Fragen stellst.",
+inhalt: `
+<p>Der Name kommt von einer einfachen Überlegung: Deine Mutter liebt dich und will dich nicht enttäuschen. Fragst du sie, ob deine Geschäftsidee gut ist, sagt sie Ja. Eine gute Frage ist so gestellt, dass <b>sogar deine Mutter</b> dir eine ehrliche, nützliche Antwort geben muss.</p>
+<h4>Ein Beispiel: die Kochbuch-App</h4>
+<p>Stell dir vor, du willst eine Kochbuch-App für Tablets bauen und fragst deine Mutter.</p>
+<div class="vergleich">
+<div class="schlecht"><b>So nicht</b>
+<p class="dialog"><b>Du:</b> Ich hab eine Idee für eine Kochbuch-App. Wie findest du das?<br><b>Mutter:</b> Oh, das klingt toll!<br><b>Du:</b> Würdest du die kaufen?<br><b>Mutter:</b> Na klar, mein Schatz!</p>
+<p>Ergebnis: Du fühlst dich bestätigt und hast nichts gelernt.</p></div>
+<div class="gut"><b>So besser</b>
+<p class="dialog"><b>Du:</b> Wofür nutzt du dein Tablet eigentlich?<br><b>Mutter:</b> E-Mails, Kreuzworträtsel, manchmal Rezepte.<br><b>Du:</b> Wann hast du zuletzt ein neues Rezept gesucht? Wie lief das?<br><b>Mutter:</b> Letzte Woche, kostenlos im Internet. Am Ende hab ich doch das Alte gekocht.<br><b>Du:</b> Hast du schon mal Geld für Rezepte oder Koch-Apps ausgegeben?<br><b>Mutter:</b> Nein, nie.</p>
+<p>Ergebnis: Echte Fakten. Sie kocht eher Bekanntes und zahlt nicht für Rezepte.</p></div>
+</div>
+<p>Im zweiten Gespräch wird die App <b>gar nicht erwähnt</b>. Trotzdem erfährst du viel mehr, auch wenn es weniger angenehm ist.</p>
+<h4>Die drei Regeln</h4>
+<ol class="schritte">
+<li><b>Sprich über ihr Leben, nicht über deine Idee.</b> Sobald du deine Idee vorstellst, reagieren die Leute darauf, und zwar höflich. Über ihren Alltag können sie ehrlich und kompetent reden.</li>
+<li><b>Frag nach konkreten Situationen in der Vergangenheit, nicht nach Meinungen über die Zukunft.</b> „Würdest du …?“ und „Wie viel würdest du zahlen?“ führen zu optimistischen Vermutungen. „Wann ist das zuletzt passiert?“ führt zu Fakten.</li>
+<li><b>Rede weniger, hör mehr zu.</b> Solange du redest, lernst du nichts. Je mehr du erklärst, desto mehr steuerst du die Antworten.</li>
+</ol>
+<div class="warn"><b>Wichtig:</b> Der Mom Test bedeutet nicht, dass du lügen oder deine Idee verstecken musst. Es geht darum, das Gespräch auf das zu lenken, worüber die andere Person verlässlich Auskunft geben kann: ihr eigenes Verhalten.</div>`,
+merke: ["Eine Frage besteht den Mom Test, wenn selbst jemand, der dich schonen will, nicht lügen kann.", "Regel 1: über ihr Leben reden, nicht über deine Idee.", "Regel 2: konkrete Vergangenheit statt Meinungen über die Zukunft.", "Regel 3: weniger reden, mehr zuhören."],
+probier: "Nimm eine eigene Idee und schreib drei Fragen dazu auf, in denen deine Idee gar nicht vorkommt, sondern nur der Alltag deiner Zielgruppe."
+}
+],
+kunden: [
+{
+titel: "Die richtige Zielgruppe wählen", kap: "Kapitel 7", min: 4,
+kurz: "Startups verhungern nicht, sie ertrinken: Warum Fokus auf ein enges Kundensegment so wichtig ist.",
+inhalt: `
+<p>Eines der wichtigsten Kapitel. Viele Gründer sagen: „Unser Produkt ist für alle!“ Das klingt nach einem großen Markt, ist aber ein Problem.</p>
+<h4>Warum zu breit schadet</h4>
+<ul>
+<li><b>Widersprüchliche Signale:</b> Jede Person hat andere Probleme. Du hörst überall etwas anderes und weißt nicht, was du bauen sollst.</li>
+<li><b>Kein Fortschritt:</b> Du kannst nichts lernen, wenn sich nichts wiederholt.</li>
+<li><b>Kein Marketing:</b> „Alle“ kannst du nirgends gezielt erreichen.</li>
+</ul>
+<div class="tipp"><b>Startups verhungern nicht, sie ertrinken.</b> Sie scheitern selten an zu wenigen Möglichkeiten, sondern an zu vielen: zu viele Zielgruppen, Features und Ideen gleichzeitig.</div>
+<div class="warn"><b>Warnsignal:</b> Wenn du in deinen Gesprächen keine wiederkehrenden Probleme und Ziele findest, ist dein Kundensegment noch nicht spezifisch genug.</div>
+<h4>Lieber klein anfangen</h4>
+<p>Eine kleine, klar umrissene Gruppe, die dein Produkt dringend braucht, ist am Anfang viel wertvoller als ein riesiger, diffuser Markt. Von dort kannst du später wachsen.</p>`,
+merke: ["„Für alle“ heißt in der Praxis: für niemanden.", "Startups ertrinken an zu vielen Optionen.", "Keine wiederkehrenden Probleme heißt: Segment zu breit.", "Erst eine kleine Gruppe gewinnen, dann wachsen."],
+probier: "Beschreib deine Zielgruppe in einem Satz. Enthält er Wörter wie „alle“, „jeder“ oder „Unternehmen“? Dann ist er zu breit. Weiter geht es in der nächsten Lektion."
+},
+{
+titel: "Kunden-Slicing und Wer-Wo-Paare", kap: "Kapitel 7", min: 6,
+kurz: "Eine Methode, um eine breite Zielgruppe Schritt für Schritt auf ein konkretes, erreichbares Segment herunterzubrechen.",
+inhalt: `
+<p>Beim <b>Kunden-Slicing</b> nimmst du eine breite Gruppe und schneidest sie mit Fragen immer weiter zu, bis du eine Gruppe hast, die du konkret ansprechen kannst.</p>
+<h4>Die Slicing-Fragen</h4>
+<ol class="schritte">
+<li>Welche Art von Person innerhalb der Gruppe will das <b>am dringendsten</b>?</li>
+<li>Würden es alle in der Gruppe kaufen oder nur ein Teil? <b>Welcher</b> Teil?</li>
+<li><b>Warum</b> will dieser Teil es? Was ist ihr konkretes Problem oder Ziel?</li>
+<li>Hat jeder in der Gruppe diese Motivation oder nur einige? Welche weiteren Motivationen gibt es?</li>
+<li>Welche <b>anderen</b> Menschen haben dieselbe Motivation?</li>
+<li>Was tun diese Menschen <b>heute</b>, um ihr Ziel zu erreichen oder ihr Problem zu umgehen?</li>
+<li><b>Wo</b> findest du sie? Wo findest du Menschen, die diese Behelfslösung nutzen?</li>
+</ol>
+<h4>Ein Beispiel</h4>
+<div class="loop"><span>„Menschen, die gesünder essen wollen“</span><i>→</i><span>Berufstätige mit wenig Zeit</span><i>→</i><span>Eltern, die abends für die Familie kochen</span><i>→</i><span>…, die sich in Eltern-Foren Wochenpläne teilen</span></div>
+<p>Das letzte Segment ist konkret: Du weißt, <b>wer</b> sie sind und <b>wo</b> du sie findest, und sie zeigen mit ihren geteilten Plänen bereits, dass das Thema ihnen wichtig ist.</p>
+<h4>Wer-Wo-Paare</h4>
+<p>Ein gutes Kundensegment ist ein <b>Wer-Wo-Paar</b>: Du weißt, wer die Kunden sind, <b>und</b> wo du sie erreichst. Wenn du nicht weißt, wo du sie triffst, ist das Segment noch zu ungenau.</p>
+<h4>Welches Segment zuerst?</h4>
+<p>Wenn du mehrere gute Kandidaten hast, wähle das, das am <b>profitabelsten</b>, am <b>leichtesten zu erreichen</b> und für dich am <b>lohnendsten</b> ist, also eine Gruppe, für die du gerne baust.</p>`,
+merke: ["Kunden-Slicing: breite Gruppe mit Fragen immer weiter eingrenzen.", "Besonders wichtig: Was tun sie heute, und wo findest du sie?", "Ein gutes Segment ist ein Wer-Wo-Paar.", "Zuerst das Segment wählen, das profitabel, erreichbar und lohnend ist."],
+probier: "Nimm deine Zielgruppe aus der letzten Übung und geh die sieben Slicing-Fragen durch, bis du ein Wer-Wo-Paar hast."
+},
+{
+titel: "Gesprächspartner finden: direkt ansprechen", kap: "Kapitel 6", min: 5,
+kurz: "Kalte Kontakte, glückliche Zufälle, gute Anlässe und Landingpages.",
+inhalt: `
+<p>Alles schön und gut, aber mit wem sollst du überhaupt reden? Kapitel 6 zeigt drei Wege: zu den Kunden <b>hingehen</b>, sie <b>zu dir holen</b> und <b>warme Intros</b> bekommen. Hier geht es um den ersten Weg.</p>
+<h4>Kalte Gespräche</h4>
+<p>Kalte E-Mails, Anrufe oder Ansprachen sind mühsam, und die meisten Leute reagieren nicht. Das ist normal. Wenn nur wenige antworten, reicht das für den Anfang.</p>
+<div class="tipp"><b>Das Ziel kalter Gespräche ist, keine mehr führen zu müssen.</b> Jedes gute Gespräch bringt dir Empfehlungen, und bald kommst du über warme Kontakte weiter.</div>
+<h4>Zufälle nutzen</h4>
+<p>Manchmal sitzt die perfekte Gesprächspartnerin neben dir auf einer Feier oder im Zug. Weil ein gutes Gespräch locker ist und nur ein paar Minuten dauert, kannst du solche Gelegenheiten direkt nutzen, ohne Termin.</p>
+<h4>Einen guten Anlass finden</h4>
+<p>Menschen sprechen gern über ihre Arbeit und ihre Probleme, wenn es einen nachvollziehbaren Grund gibt. Ehrliche Anlässe sind z. B. ein Rechercheprojekt, ein Artikel oder einfach echtes Interesse an ihrem Fachgebiet.</p>
+<h4>Dort sein, wo die Kunden sind</h4>
+<p>Fachveranstaltungen, Branchentreffen, Foren und Online-Communities. Wo sich deine Zielgruppe trifft, kannst du locker ins Gespräch kommen.</p>
+<h4>Landingpages</h4>
+<p>Eine einfache Seite, die das Problem beschreibt und um eine E-Mail-Adresse bittet. Der eigentliche Wert liegt nicht in der Anmeldezahl, sondern darin, dass du den Leuten danach schreiben und um ein Gespräch bitten kannst.</p>`,
+merke: ["Drei Wege: hingehen, zu dir holen, warme Intros.", "Kalte Kontakte sind mühsam, aber ein Startpunkt. Ziel: bald keine mehr zu brauchen.", "Lockere Gespräche lassen sich spontan führen, also Zufälle nutzen.", "Landingpages sind vor allem ein Weg zu Gesprächen."],
+probier: "Schreib fünf Orte auf (online oder offline), an denen sich deine Zielgruppe regelmäßig aufhält."
+},
+{
+titel: "Kunden zu dir holen & warme Intros", kap: "Kapitel 6", min: 5,
+kurz: "Wenn die Kunden zu dir kommen und andere dich vorstellen, wird alles einfacher.",
+inhalt: `
+<p>Kalte Kontakte sind anstrengend. Viel angenehmer ist es, wenn die Kunden zu dir kommen oder jemand dich vorstellt.</p>
+<h4>Kunden zu dir holen</h4>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Weg</th><th>Wie es funktioniert</th></tr>
+<tr><td>Treffen organisieren</td><td>Veranstalte ein Meetup oder einen Stammtisch für deine Zielgruppe. Als Gastgeber kommst du automatisch mit allen ins Gespräch und wirkst glaubwürdig.</td></tr>
+<tr><td>Vorträge & Workshops</td><td>Wer etwas Nützliches zu einem Thema erzählt, wird hinterher von genau den richtigen Leuten angesprochen.</td></tr>
+<tr><td>Fachlich schreiben</td><td>Ein Blog oder Newsletter für eine Nische macht dich sichtbar und gibt Leuten einen Grund, sich bei dir zu melden.</td></tr>
+</table></div>
+<h4>Warme Intros schaffen</h4>
+<ul>
+<li><b>Jeder kennt jemanden:</b> Frag im Freundes- und Bekanntenkreis gezielt herum. Über wenige Ecken erreichst du fast jeden.</li>
+<li><b>Berater aus der Branche:</b> Erfahrene Leute aus dem Feld haben Netzwerke und öffnen Türen.</li>
+<li><b>Hochschulen:</b> Professorinnen und Professoren haben oft Kontakte in die Industrie und helfen gern.</li>
+<li><b>Investoren:</b> Haben große Netzwerke und ein Interesse daran, dir zu helfen.</li>
+<li><b>Gefallen einlösen:</b> Frag Leute, denen du schon einmal geholfen hast.</li>
+</ul>
+<div class="tipp"><b>Der Schneeball-Effekt:</b> Wenn du jedes gute Gespräch mit „Mit wem sollte ich noch sprechen?“ beendest, wächst dein Netzwerk von selbst. Manche Gesprächspartner werden sogar zu dauerhaften Beratern.</div>`,
+merke: ["Kunden zu dir holen: Treffen organisieren, Vorträge halten, fachlich schreiben.", "Warme Intros über Bekannte, Branchenberater, Hochschulen, Investoren und alte Gefallen.", "Jedes Gespräch mit der Frage nach weiteren Kontakten beenden."],
+probier: "Schreib drei Personen auf, die jemanden aus deiner Zielgruppe kennen könnten, und überleg, wie du sie um ein Intro bittest."
+},
+{
+titel: "Die Anfrage: so bittest du um ein Gespräch", kap: "Kapitel 6", min: 5,
+kurz: "Eine fünfteilige Struktur für Anfragen, die beantwortet werden, plus: wo und wie viele Gespräche.",
+inhalt: `
+<p>Wenn du jemanden um ein Gespräch bittest, sollte klar sein, worum es geht und warum gerade diese Person. Das Buch schlägt eine Struktur mit fünf Teilen vor:</p>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Teil</th><th>Bedeutung</th><th>Beispiel</th></tr>
+<tr><td><b>V</b>ision</td><td>Was willst du verbessern?</td><td>„Ich möchte Handwerksbetrieben die Büroarbeit erleichtern.“</td></tr>
+<tr><td><b>F</b>raming</td><td>Wo stehst du, was suchst du?</td><td>„Wir stehen ganz am Anfang und haben noch nichts zu verkaufen.“</td></tr>
+<tr><td><b>W</b>eakness</td><td>Wobei brauchst du Hilfe?</td><td>„Uns fehlt noch der Einblick, wie die Abrechnung im Alltag wirklich läuft.“</td></tr>
+<tr><td><b>P</b>edestal</td><td>Warum gerade diese Person?</td><td>„Sie führen seit 20 Jahren einen Betrieb und kennen das wie kaum jemand.“</td></tr>
+<tr><td><b>A</b>sk</td><td>Die konkrete Bitte</td><td>„Hätten Sie nächste Woche 20 Minuten für einen Kaffee?“</td></tr>
+</table></div>
+<p>Die Struktur funktioniert, weil sie ehrlich ist: Du willst lernen, nicht verkaufen. Und Menschen helfen gern, wenn man sie respektvoll um Rat fragt.</p>
+<pre><code>Hallo Frau Becker,
+
+ich möchte Handwerksbetrieben die Büroarbeit erleichtern. Wir stehen noch
+ganz am Anfang und haben nichts zu verkaufen. Was uns fehlt, ist ein
+echter Einblick, wie Angebote und Abrechnungen im Alltag laufen.
+
+Sie führen Ihren Betrieb seit vielen Jahren und könnten uns da sehr helfen.
+Hätten Sie nächste Woche 20 Minuten Zeit für ein kurzes Gespräch?
+
+Viele Grüße</code></pre>
+<h4>Wo du dich triffst</h4>
+<p>Am besten in der Umgebung der Kunden, z. B. in ihrem Büro oder ihrer Werkstatt. Dort siehst du nebenbei, wie sie arbeiten, und bekommst Hinweise, die dir sonst entgehen. Ein Café geht für lockere Gespräche auch. Telefonate sind okay, liefern aber weniger Eindrücke.</p>
+<h4>Wie viele Gespräche?</h4>
+<p>Es gibt keine feste Zahl. Führ so lange Gespräche, <b>bis du nichts Neues mehr hörst</b>. Wenn sich die Antworten wiederholen und dich nichts mehr überrascht, hast du für deine aktuellen Fragen genug gelernt.</p>`,
+merke: ["Anfrage-Struktur: Vision, Framing, Weakness, Pedestal, Ask.", "Ehrlich sagen, dass du lernen und nicht verkaufen willst.", "Treffen am besten im Umfeld des Kunden.", "So viele Gespräche, bis du nichts Neues mehr hörst."],
+probier: "Schreib mit der Fünf-Teile-Struktur eine Anfrage an eine konkrete Person aus deiner Zielgruppe. Halte sie unter 100 Wörtern."
+},
+{
+titel: "Locker bleiben", kap: "Kapitel 4", min: 4,
+kurz: "Warum formelle Interviews schlechtere Daten liefern als ein kurzes Gespräch an der Kaffeemaschine.",
+inhalt: `
+<p>Viele denken bei Kundengesprächen an ein formelles Interview: Termin vereinbaren, Fragebogen, Konferenzraum. Das Buch rät davon ab, zumindest am Anfang.</p>
+<h4>Das Problem mit formellen Meetings</h4>
+<ul>
+<li><b>Aufwändig:</b> Termine finden, anreisen, vorbereiten. Du schaffst nur wenige davon.</li>
+<li><b>Verzerrt:</b> Sobald etwas „Interview“ heißt, setzen Menschen ihr Sonntagsgesicht auf und sagen, was sie für die richtige Antwort halten.</li>
+<li><b>Unnötig:</b> Viele Fragen lassen sich in fünf Minuten nebenbei klären.</li>
+</ul>
+<h4>So geht's locker</h4>
+<ul>
+<li>Lass Wörter wie „Interview“, „Umfrage“ oder „Feedback-Termin“ weg.</li>
+<li>Führ einfach ein interessiertes Gespräch über ihre Arbeit oder ihren Alltag, z. B. auf Events, beim Kaffee oder am Telefon.</li>
+<li>Ein gutes Gespräch kann <b>fünf bis zehn Minuten</b> dauern.</li>
+<li>Gib <b>so wenig wie möglich</b> über deine Idee preis und lenk das Gespräch trotzdem in die richtige Richtung.</li>
+</ul>
+<div class="tipp"><b>Faustregel:</b> Wenn es sich anfühlt, als würde dir die Person einen Gefallen tun, ist das Gespräch zu formell.</div>
+<h4>Wann formell okay ist</h4>
+<p>Später, wenn du etwas zeigen kannst und um ein konkretes Commitment bitten willst, sind richtige Termine sinnvoll. Für die frühen Lerngespräche gilt aber: so locker wie möglich. Mehr dazu im Thema „Der Prozess“.</p>`,
+merke: ["Frühe Gespräche sollten locker und kurz sein, nicht wie ein Interview.", "Formelle Settings verzerren die Antworten.", "Fühlt es sich wie ein Gefallen an, ist es zu formell.", "So wenig wie möglich über die Idee verraten."],
+probier: "Überleg dir, wo du deine Zielgruppe ganz nebenbei triffst (Events, Vereine, Arbeit, Online-Communities) und eine Einstiegsfrage, die nicht nach Interview klingt."
+}
+],
+fragen: [
+{
+titel: "Gute und schlechte Fragen", kap: "Kapitel 1", min: 6,
+kurz: "Ein Katalog typischer Fragen, und warum manche davon nichts taugen.",
+inhalt: `
+<p>Das Buch geht eine Reihe typischer Fragen durch. Die Faustregel: Fragt die Frage nach einer <b>Meinung</b> oder einer <b>Zukunftsvermutung</b>, ist sie schlecht. Fragt sie nach <b>Fakten aus dem Leben</b> der Person, ist sie gut.</p>
+<h4>Schlechte Fragen</h4>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Frage</th><th>Warum schlecht</th></tr>
+<tr><td>„Findest du die Idee gut?“</td><td>Nur der Markt kann das beurteilen. Alles andere ist Meinung, meist eine höfliche.</td></tr>
+<tr><td>„Würdest du ein Produkt kaufen, das X kann?“</td><td>Hypothetisch. Menschen sind bei Zukunftsfragen zu optimistisch und wollen dich nicht enttäuschen.</td></tr>
+<tr><td>„Wie viel würdest du dafür zahlen?“</td><td>Genauso hypothetisch. Die Zahl wirkt präzise und verleitet dich, ihr zu glauben.</td></tr>
+<tr><td>„Würdest du X € für Y bezahlen?“</td><td>Dieselbe Falle, nur mit fertigem Preis.</td></tr>
+</table></div>
+<h4>Mit Vorsicht</h4>
+<p><b>„Was wäre dein Traumprodukt?“</b> Die Antwort selbst ist wenig wert, denn Kunden sind keine Produktdesigner. Wertvoll wird sie erst mit Nachfragen: <i>Warum</i> wäre das wichtig? Was würde es dir ermöglichen?</p>
+<h4>Gute Fragen</h4>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Frage</th><th>Was du erfährst</th></tr>
+<tr><td>„Warum machst du dir die Mühe?“</td><td>Die Motivation hinter einem Verhalten. Führt vom vermuteten zum echten Problem.</td></tr>
+<tr><td>„Was sind die Folgen davon?“</td><td>Ob das Problem richtig wehtut (dafür zahlt man) oder nur nervt (damit lebt man).</td></tr>
+<tr><td>„Erzähl mir vom letzten Mal, als das passiert ist.“</td><td>Echtes Verhalten statt Selbstbild. Noch besser: Lass es dir zeigen, z. B. den Arbeitsablauf.</td></tr>
+<tr><td>„Was hast du schon ausprobiert?“</td><td>Welche Lösungen es gibt, was sie kosten, was gut und schlecht daran ist. Wer nie gesucht hat, kauft auch deine Lösung nicht.</td></tr>
+<tr><td>„Wie gehst du heute damit um?“</td><td>Die aktuelle Behelfslösung und ihren Preis. Das ist dein realistischer Preisanker.</td></tr>
+<tr><td>„Woher kommt das Geld dafür?“</td><td>Vor allem im B2B: Wer hat das Budget, wer entscheidet, wie läuft ein Kauf ab?</td></tr>
+<tr><td>„Mit wem sollte ich noch sprechen?“</td><td>Empfehlungen. Mit dieser Frage sollte jedes Gespräch enden.</td></tr>
+<tr><td>„Gibt es noch etwas, das ich hätte fragen sollen?“</td><td>Themen, an die du nicht gedacht hast. Oft kommt hier das Wichtigste.</td></tr>
+</table></div>
+<div class="tipp"><b>Fakten schlagen Meinungen:</b> Statt „Wie wichtig ist dir Zeitersparnis?“ frag „Wie lange hast du letzte Woche dafür gebraucht?“. Die erste Antwort ist ein Gefühl, die zweite eine Zahl aus der Realität.</div>`,
+merke: ["Meinungen und Zukunftsvermutungen sind wertlos, Fakten aus der Vergangenheit sind Gold.", "Fragen nach Preis und Kaufabsicht („Würdest du …?“) sind die häufigsten Fallen.", "Gute Fragen drehen sich um Motivation, Folgen, bisherige Versuche, aktuelle Lösungen und Geld.", "Jedes Gespräch endet mit: „Mit wem sollte ich noch sprechen?“"],
+probier: "Teste dich im Quizbereich mit dem „Fragen-Trainer“: Du bekommst Fragen und entscheidest, ob sie den Mom Test bestehen."
+},
+{
+titel: "Schlechte Daten: Komplimente, Fluff, Ideen", kap: "Kapitel 2", min: 6,
+kurz: "Drei Arten von Antworten, die sich gut anfühlen, aber nichts aussagen, und wie du damit umgehst.",
+inhalt: `
+<p>Auch mit guten Fragen bekommst du nicht automatisch gute Daten. Drei Arten von Antworten musst du erkennen und richtig behandeln:</p>
+<div class="loop"><span>Komplimente → ignorieren</span><span>Fluff → verankern</span><span>Ideen → darunter graben</span></div>
+<h4>1. Komplimente</h4>
+<p>„Wow, das ist ja cool!“ fühlt sich großartig an, sagt aber nichts. Komplimente kosten nichts, also sind sie auch nichts wert. Wenn eins kommt, nimm es freundlich hin und lenk zurück auf Fakten:</p>
+<p class="dialog"><b>Sie:</b> Das klingt echt super!<br><b>Du:</b> Danke! Wie machst du das denn im Moment?</p>
+<div class="warn"><b>Warnsignale im Team:</b> „Wir bekommen total positives Feedback.“ „Alle, mit denen wir gesprochen haben, lieben die Idee.“ Solche Sätze klingen nach Erfolg, sind aber oft ein Zeichen, dass ihr nur Komplimente gesammelt habt.</div>
+<h4>2. Fluff</h4>
+<p>Fluff sind <b>vage Aussagen</b>, die nach Information klingen, aber keine sind. Es gibt drei Arten:</p>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Art</th><th>Typische Formulierung</th></tr>
+<tr><td>Verallgemeinerung</td><td>„Ich mache normalerweise …“, „Ich mache immer …“, „Ich mache nie …“</td></tr>
+<tr><td>Zukunftsversprechen</td><td>„Ich würde …“, „Ich werde …“</td></tr>
+<tr><td>Hypothetisches Vielleicht</td><td>„Ich könnte …“, „Vielleicht würde ich …“</td></tr>
+</table></div>
+<p>Manche Fragen <b>erzeugen</b> Fluff, z. B. „Machst du jemals …?“, „Würdest du jemals …?“, „Was machst du normalerweise …?“ oder „Könntest du dir vorstellen …?“.</p>
+<p><b>Verankern</b> heißt: zurück zu einem konkreten Ereignis. „Du sagst, du planst immer am Sonntag. Wann hast du das zuletzt gemacht? Wie lief das genau?“ Oft stellt sich heraus, dass „immer“ eher „einmal vor drei Monaten“ bedeutet.</p>
+<h4>3. Ideen</h4>
+<p>Kunden schlagen gern Features und Lösungen vor. Schreib sie auf, aber setz sie nicht einfach auf deine To-do-Liste. Eine Idee ist ein Hinweis auf ein Problem oder einen Wunsch dahinter. Wie du darunter gräbst, zeigt die nächste Lektion.</p>`,
+merke: ["Komplimente sind wertlos: freundlich annehmen und auf Fakten zurücklenken.", "Fluff (immer, normalerweise, würde, könnte) mit einer konkreten Situation aus der Vergangenheit verankern.", "Ideen und Feature-Wünsche notieren, aber die Motivation dahinter erforschen.", "„Alle lieben unsere Idee“ ist ein Warnsignal, kein Erfolg."],
+probier: "Achte im nächsten Gespräch (egal worüber) auf die Wörter „immer“, „normalerweise“ und „würde“. Frag dann nach: „Wann war das zuletzt?“ Du wirst überrascht sein, wie oft die Antwort anders ausfällt."
+},
+{
+titel: "Unter die Oberfläche graben", kap: "Kapitel 2", min: 5,
+kurz: "Feature-Wünsche und starke Gefühle sind Hinweise. Mit den richtigen Nachfragen findest du, was dahintersteckt.",
+inhalt: `
+<p>Menschen wissen sehr genau, <b>welche Probleme</b> sie haben, aber selten, <b>wie man sie am besten löst</b>. Ein Feature-Wunsch ist deshalb kein Bauauftrag, sondern eine Spur.</p>
+<h4>Nachfragen bei Feature-Wünschen</h4>
+<ul>
+<li>„Warum möchtest du das?“</li>
+<li>„Was würde dir das ermöglichen?“</li>
+<li>„Wie kommst du im Moment ohne zurecht?“</li>
+<li>„Sollen wir den Start verschieben, um das einzubauen, oder geht es auch ohne?“</li>
+<li>„Wie würde das in deinen Alltag passen?“</li>
+</ul>
+<div class="tipp"><b>Ein typisches Muster:</b> Ein Kunde wünscht sich eine bestimmte Funktion, z. B. einen Export in ein bestimmtes Format. Beim Nachfragen zeigt sich, dass er die Daten eigentlich nur seinem Chef zeigen muss, und dafür reicht eine viel einfachere Lösung. Hättest du den Wunsch einfach umgesetzt, hättest du das falsche Problem gelöst.</div>
+<h4>Nachfragen bei Gefühlen</h4>
+<p>Wenn jemand sich aufregt, begeistert ist oder seufzt, ist das ein Signal. Hier liegt etwas Wichtiges. Hake nach:</p>
+<ul>
+<li>„Erzähl mir mehr darüber.“</li>
+<li>„Das scheint dich richtig zu ärgern. Da steckt bestimmt eine Geschichte dahinter.“</li>
+<li>„Was macht das so schlimm?“</li>
+<li>„Warum konntest du das bisher nicht lösen?“</li>
+<li>„Du wirkst richtig begeistert. Ist das für dich eine große Sache?“</li>
+</ul>
+<h4>Was du herausfinden willst</h4>
+<p>Unter jeder Idee und jedem Gefühl stecken meist eine dieser Fragen: Welches <b>Ziel</b> hat die Person? Welches <b>Problem</b> steht ihr im Weg? Welche <b>Behelfslösung</b> nutzt sie bisher? Und wie viel ist ihr eine bessere Lösung <b>wert</b>?</p>`,
+merke: ["Kunden kennen ihre Probleme, aber nicht die beste Lösung.", "Feature-Wünsche sind Spuren: Frag nach dem Warum und dem Wozu.", "Starke Gefühle zeigen, wo etwas Wichtiges liegt. Hake dort nach.", "Ziel: Motivation, Hindernis, aktuelle Lösung und Wert verstehen."],
+probier: "Denk an einen Wunsch, den jemand zuletzt an dich herangetragen hat (Kollege, Kunde, Freund). Stell dir die fünf Nachfragen von oben. Steckt vielleicht ein ganz anderes Bedürfnis dahinter?"
+},
+{
+titel: "Pitch-Modus, Ego und Anerkennung", kap: "Kapitel 2", min: 4,
+kurz: "Warum du nicht pitchen, nicht um Bestätigung bitten und dein Herzblut nicht zur Schau stellen solltest.",
+inhalt: `
+<h4>Nicht pitchen</h4>
+<p>Sobald du anfängst, deine Idee zu verkaufen, wechselt die andere Person in den Bewertungsmodus und wird höflich. Statt über ihr Leben zu sprechen, kommentiert sie deine Idee. Genau das willst du vermeiden.</p>
+<p>Passiert es trotzdem, und das passiert jedem, dann sag es offen:</p>
+<p class="dialog"><b>Du:</b> Oh, sorry, ich bin gerade voll in den Pitch-Modus gerutscht, ich bin einfach begeistert von dem Projekt. Lass uns zurück zu dem gehen, was du vorhin über … gesagt hast.</p>
+<h4>Nicht nach Bestätigung fischen</h4>
+<p>„Was hältst du davon?“ oder „Ist das nicht cool?“ sind Bitten um ein Kompliment. Du bekommst es, aber du lernst nichts.</p>
+<h4>Das Pathos-Problem</h4>
+<p>Wenn du zeigst, wie viel dir die Idee bedeutet („Ich habe meinen Job dafür gekündigt“), fühlt sich dein Gegenüber verpflichtet, dich zu schonen. Je mehr Ego und Herzblut du zeigst, desto mehr Komplimente und desto weniger Wahrheit bekommst du.</p>
+<div class="vergleich">
+<div class="schlecht"><b>Ego im Spiel</b><p>„Das ist mein Herzensprojekt, ich arbeite seit einem Jahr daran. Was meinst du?“</p></div>
+<div class="gut"><b>Neutral</b><p>„Wir schauen uns gerade an, wie Leute X machen. Wie läuft das bei dir?“</p></div>
+</div>
+<div class="tipp"><b>Hilfreiche Haltung:</b> Du bist Forscher, nicht Verkäufer. Dein Ziel in frühen Gesprächen ist, etwas zu lernen, nicht jemanden zu überzeugen.</div>`,
+merke: ["Pitchen schaltet dein Gegenüber in den Höflichkeitsmodus.", "Ertappst du dich beim Pitchen: kurz entschuldigen und zurücklenken.", "Fisch nicht nach Bestätigung („Ist das nicht cool?“).", "Je mehr Herzblut du zeigst, desto mehr wirst du geschont."],
+probier: "Formuliere einen neutralen Einstiegssatz für Gespräche zu deiner Idee, der weder die Idee verrät noch zeigt, wie viel sie dir bedeutet."
+},
+{
+titel: "Die wichtigen Fragen stellen", kap: "Kapitel 3", min: 6,
+kurz: "Unangenehme Fragen, schlechte Nachrichten und das große Bild, bevor du ins Detail gehst.",
+inhalt: `
+<p>Gute Fragen allein reichen nicht. Du musst auch die <b>wichtigen</b> Fragen stellen, also die, deren Antwort deine Pläne tatsächlich verändern kann.</p>
+<h4>Hab Angst vor deinen Fragen</h4>
+<p>In jedem Gespräch sollte es <b>mindestens eine Frage geben, vor der du Angst hast</b>. Das sind meist die Fragen, die dein Geschäftsmodell kippen könnten: „Würdest du dafür wirklich Geld ausgeben?“ „Ist das Problem für dich überhaupt wichtig?“ „Wer entscheidet bei euch, und würde diese Person mitmachen?“</p>
+<p>Ein Gedankenexperiment hilft: <b>Stell dir vor, dein Projekt ist gescheitert. Was war wahrscheinlich der Grund?</b> Genau diese Gründe solltest du in Gesprächen prüfen.</p>
+<h4>Lieb schlechte Nachrichten</h4>
+<p>Eine Antwort, die deine Idee widerlegt, ist <b>kein Misserfolg, sondern Lernen</b>. Sie spart dir Monate an Arbeit. Auch eine lauwarme Reaktion ist eine Information: Sie heißt, dass das Problem wohl nicht dringend genug ist.</p>
+<h4>Look before you zoom</h4>
+<p>Ein häufiger Fehler: Du stürzt dich zu früh auf <b>dein</b> Problem.</p>
+<div class="vergleich">
+<div class="schlecht"><b>Zu früh gezoomt</b><p>„Was ist dein größtes Problem beim Organisieren von Rezepten?“</p><p>Die Person nennt irgendetwas, auch wenn ihr das Thema eigentlich egal ist.</p></div>
+<div class="gut"><b>Erst das große Bild</b><p>„Was sind gerade deine größten Herausforderungen beim Kochen?“</p><p>Taucht dein Thema von selbst auf, ist es wichtig. Wenn nicht, ist das eine wichtige Erkenntnis.</p></div>
+</div>
+<p>Wichtiger Prüfstein: <b>Hat die Person schon versucht, das Problem zu lösen?</b> Wenn nicht, ist es vermutlich nicht wichtig genug, um dafür zu bezahlen.</p>
+<h4>Deine 3 großen Fragen</h4>
+<p>Bereite vor jeder Gesprächsrunde die <b>drei wichtigsten Dinge</b> vor, die du gerade lernen musst. Sie ändern sich mit der Zeit: Anfangs geht es um Probleme, später um Kaufprozesse und Preise. So hast du einen roten Faden und vergisst im Gespräch nicht das Entscheidende.</p>
+<div class="warn"><b>Grenzen der Methode:</b> Gespräche reduzieren vor allem das <b>Marktrisiko</b> (Wollen die Leute das?). Ob du es technisch bauen kannst oder ob es sich verbreitet (<b>Produktrisiko</b>), findest du nur durch Bauen und Testen heraus.</div>`,
+merke: ["Vor mindestens einer Frage pro Gespräch solltest du Angst haben.", "Schlechte Nachrichten sind Lernen, kein Misserfolg. Lauwarm ist auch eine Antwort.", "Look before you zoom: Erst prüfen, ob das Problem überhaupt wichtig ist.", "Bereite immer deine 3 großen Fragen vor.", "Gespräche klären Marktrisiko, nicht Produktrisiko."],
+probier: "Mach das Gedankenexperiment: Dein Projekt ist in einem Jahr gescheitert. Schreib die drei wahrscheinlichsten Gründe auf. Daraus werden deine 3 großen Fragen."
+}
+],
+prozess: [
+{
+titel: "Vor dem Gespräch", kap: "Kapitel 8", min: 4,
+kurz: "Wer nicht weiß, was er lernen will, braucht das Gespräch gar nicht erst zu führen.",
+inhalt: `
+<p>Kapitel 8 macht aus allem einen wiederholbaren Prozess. Er besteht aus drei Phasen:</p>
+<div class="loop"><span>1 · Vorbereiten</span><i>→</i><span>2 · Gespräch führen</span><i>→</i><span>3 · Auswerten</span><i>↺</i></div>
+<h4>Die Vorbereitung</h4>
+<p>Sie muss nicht lang dauern, aber sie ist entscheidend. Kläre vorab, am besten gemeinsam im Team:</p>
+<ul>
+<li><b>Fokus:</b> Mit welchem Kundensegment sprichst du?</li>
+<li><b>Deine 3 großen Fragen:</b> Was musst du gerade am dringendsten lernen?</li>
+<li><b>Deine beste Vermutung:</b> Was glaubst du, was diese Person antwortet und was ihr wichtig ist? So merkst du, wenn du überrascht wirst.</li>
+<li><b>Gewünschtes Commitment:</b> Falls du etwas zeigst, worum bittest du am Ende?</li>
+<li><b>Was du schon weißt:</b> Lässt sich etwas vorab recherchieren (Website, LinkedIn)? Dann musst du im Gespräch nicht danach fragen.</li>
+</ul>
+<div class="warn"><b>Faustregel:</b> Wenn du nicht weißt, was du in einem Gespräch lernen willst, solltest du es gar nicht erst führen.</div>
+<h4>Checkliste zum Kopieren</h4>
+<pre><code>Gespräch mit: ____________   Segment: ____________
+Meine 3 großen Fragen:
+  1. ____________
+  2. ____________
+  3. ____________
+Meine Vermutung, was sie antworten: ____________
+Gewünschtes Commitment am Ende: ____________
+Schon recherchiert: ____________</code></pre>`,
+merke: ["Prozess: vorbereiten, Gespräch führen, auswerten, wiederholen.", "Vorher klären: Segment, 3 große Fragen, Vermutungen, gewünschtes Commitment.", "Was du recherchieren kannst, musst du nicht fragen.", "Kein Lernziel? Dann kein Gespräch."],
+probier: "Kopier die Checkliste und füll sie für dein nächstes Gespräch aus."
+},
+{
+titel: "Während des Gesprächs: Notizen", kap: "Kapitel 8", min: 4,
+kurz: "Wörtliche Zitate und ein paar Kürzel machen Notizen schnell auswertbar.",
+inhalt: `
+<p>Ohne Notizen verschwimmt alles nach ein paar Gesprächen, und du erinnerst dich vor allem an das, was du hören wolltest.</p>
+<h4>So machst du gute Notizen</h4>
+<ul>
+<li><b>Wörtlich zitieren</b>, wo es geht. Deine Interpretation kannst du später hinzufügen.</li>
+<li><b>Zu zweit</b> ist ideal: Eine Person fragt, die andere schreibt mit.</li>
+<li><b>Mit Kürzeln</b> markieren, was für eine Art Information es ist.</li>
+<li>Notizen an einem <b>gemeinsamen Ort</b> ablegen, auf den das ganze Team Zugriff hat.</li>
+</ul>
+<h4>Kürzel für die Notizen</h4>
+<p>Das Buch empfiehlt kleine Symbole am Rand. Welche du genau nimmst, ist egal. Wichtig sind die Kategorien:</p>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Kürzel (Beispiel)</th><th>Bedeutung</th></tr>
+<tr><td><code>:)</code> <code>:(</code> <code>:|</code></td><td>Gefühle: Begeisterung, Ärger, Verlegenheit</td></tr>
+<tr><td><code>!</code></td><td>Problem oder Schmerzpunkt</td></tr>
+<tr><td><code>Z</code></td><td>Ziel oder Aufgabe, die erledigt werden soll</td></tr>
+<tr><td><code>H</code></td><td>Hindernis</td></tr>
+<tr><td><code>B</code></td><td>Behelfslösung, die heute genutzt wird</td></tr>
+<tr><td><code>i</code></td><td>Hintergrund, Kontext</td></tr>
+<tr><td><code>[ ]</code></td><td>Feature-Wunsch oder Idee</td></tr>
+<tr><td><code>€</code></td><td>Geld, Budget, Kaufprozess</td></tr>
+<tr><td><code>@</code></td><td>Erwähnte Person (möglicher Kontakt)</td></tr>
+<tr><td><code>*</code></td><td>Folgeaufgabe, nächster Schritt</td></tr>
+</table></div>
+<div class="tipp"><b>Tipp:</b> Markiere Gefühle besonders sorgfältig. Wo jemand sich ärgert oder begeistert, steckt meist das Wichtigste.</div>`,
+merke: ["Wörtliche Zitate statt eigener Interpretation.", "Idealerweise zu zweit: eine Person fragt, eine schreibt.", "Kürzel für Gefühle, Probleme, Ziele, Hindernisse, Behelfslösungen, Wünsche, Geld, Personen, Folgeaufgaben.", "Notizen gemeinsam im Team ablegen."],
+probier: "Leg dir eine Notizvorlage (z. B. in einer Tabelle oder Notiz-App) mit den Kürzeln an, damit du beim nächsten Gespräch sofort loslegen kannst."
+},
+{
+titel: "Commitment und Fortschritt", kap: "Kapitel 5", min: 5,
+kurz: "Nette Worte kosten nichts. Echtes Interesse zeigt sich daran, was jemand aufgibt.",
+inhalt: `
+<p>Irgendwann reicht Zuhören nicht mehr. Wenn du etwas Konkretes hast, eine Idee, einen Prototyp, ein Angebot, musst du herausfinden, ob das Interesse echt ist. Dafür gibt es zwei Begriffe:</p>
+<ul>
+<li><b>Commitment:</b> Die Person gibt etwas Wertvolles auf, um weiterzumachen.</li>
+<li><b>Fortschritt (Advancement):</b> Die Person geht einen Schritt weiter in Richtung Kauf.</li>
+</ul>
+<h4>Die drei Währungen</h4>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Währung</th><th>Beispiele</th></tr>
+<tr><td>Zeit</td><td>Ein Folgetermin mit klarem Ziel, Feedback zu Entwürfen geben, ein Produkt über längere Zeit ernsthaft testen</td></tr>
+<tr><td>Reputation</td><td>Vorstellung bei Kollegen oder beim Chef bzw. Entscheider, ein öffentliches Testimonial, eine Fallstudie</td></tr>
+<tr><td>Geld</td><td>Absichtserklärung (Letter of Intent), Vorbestellung, Anzahlung</td></tr>
+</table></div>
+<div class="tipp"><b>Faustregel:</b> Je mehr jemand aufgibt, desto ernster kannst du seine netten Worte nehmen.</div>
+<h4>Gespräche haben ein Ergebnis</h4>
+<p>Ein Meeting, in dem du etwas zeigst oder vorschlägst, kann <b>gelingen oder scheitern</b>. Gelungen ist es, wenn es mit einem Commitment oder einem klaren nächsten Schritt endet. Wenn du nach einem solchen Meeting nicht weißt, was als Nächstes passiert, war es verschwendet.</p>
+<p>Frühe, lockere Lerngespräche brauchen das nicht. Sobald du aber etwas vorstellst, solltest du am Ende immer um einen konkreten nächsten Schritt bitten.</p>`,
+merke: ["Komplimente sind keine Commitments.", "Die drei Währungen: Zeit, Reputation, Geld.", "Je mehr jemand aufgibt, desto mehr zählt sein Lob.", "Jedes Pitch- oder Demo-Meeting endet mit einem konkreten nächsten Schritt."],
+probier: "Überleg dir für dein Projekt je ein mögliches Commitment in Zeit, Reputation und Geld, um das du jemanden am Ende eines Gesprächs bitten könntest."
+},
+{
+titel: "Zombie-Leads und Meetings bewerten", kap: "Kapitel 5", min: 5,
+kurz: "Ein klares Nein ist besser als ein ewiges Vielleicht. So bewertest du, wie ein Gespräch wirklich gelaufen ist.",
+inhalt: `
+<p>Ein <b>Zombie-Lead</b> ist ein Kontakt, der nie Nein sagt, aber auch nie Ja. Er findet alles „super interessant“, meldet sich aber nicht. Solche Kontakte fühlen sich nach Fortschritt an, sind aber keiner.</p>
+<div class="warn">Ein Lead ist erst <b>echt</b>, wenn du ihm eine <b>konkrete Chance gegeben hast, dich abzulehnen</b>, also um ein Commitment gebeten hast.</div>
+<h4>Typische Meeting-Enden bewertet</h4>
+<div class="tbl-wrap"><table class="tbl gross">
+<tr><th>Aussage</th><th>Bewertung</th></tr>
+<tr><td>„Das ist so cool, ich liebe es!“</td><td><span class="wert schlecht">Schwach</span> Kompliment. Kein Commitment.</td></tr>
+<tr><td>„Sieht super aus. Sag Bescheid, wenn es fertig ist.“</td><td><span class="wert schlecht">Schwach</span> Hinhalten. Frag nach einem konkreten Schritt, z. B. einem Test.</td></tr>
+<tr><td>„Ich kenne ein paar Leute, die du kennenlernen solltest.“</td><td><span class="wert mittel">Vage</span> Klingt gut, ist aber vage. Bitte direkt um die konkreten Intros.</td></tr>
+<tr><td>„Ich würde das sofort kaufen.“</td><td><span class="wert schlecht">Schwach</span> Fluff. Biete eine Vorbestellung an und schau, was passiert.</td></tr>
+<tr><td>„Wie geht es jetzt weiter?“</td><td><span class="wert gut">Gut</span> Gutes Zeichen. Die Person will Fortschritt.</td></tr>
+<tr><td>„Wann kann der Test starten?“</td><td><span class="wert gut">Gut</span> Commitment in Zeit.</td></tr>
+<tr><td>„Kannst du nächste Woche mit meinem Team sprechen?“</td><td><span class="wert gut">Gut</span> Fortschritt und Reputation.</td></tr>
+<tr><td>„Kann ich den Prototyp kaufen?“</td><td><span class="wert gut">Sehr gut</span> Das beste Signal: Geld für etwas Unfertiges.</td></tr>
+</table></div>
+<h4>Warum Meetings lauwarm enden</h4>
+<ul>
+<li>Du hast <b>nicht um ein Commitment gebeten</b>, aus Angst vor einem Nein.</li>
+<li>Die Person ist <b>nur höflich</b> und will dich nicht vor den Kopf stoßen.</li>
+</ul>
+<p>In beiden Fällen hilft eine klare Bitte am Ende. Ein Nein tut kurz weh, aber es spart dir Wochen, in denen du einem Zombie hinterherläufst.</p>`,
+merke: ["Zombie-Leads sagen nie Nein, aber auch nie Ja.", "Echt ist ein Lead erst, wenn er dich konkret ablehnen konnte.", "Lob, „Sag Bescheid“ und „Ich würde kaufen“ sind keine Fortschritte.", "Ein klares Nein ist wertvoller als ein ewiges Vielleicht."],
+probier: "Geh deine aktuellen Kontakte oder offenen Anfragen durch. Wer davon ist ein Zombie? Überleg dir für jeden eine konkrete Bitte, die ein klares Ja oder Nein auslöst."
+},
+{
+titel: "Early Evangelists finden", kap: "Kapitel 5", min: 4,
+kurz: "Die ersten Kunden, die so dringend eine Lösung brauchen, dass sie auch eine unfertige nehmen.",
+inhalt: `
+<p>Deine ersten Kunden sind keine Durchschnittskunden. Es sind Menschen mit einem so drängenden Problem, dass sie auch eine halbfertige, fehlerhafte Lösung nehmen und dir dabei helfen, sie besser zu machen. Das Buch nennt sie (nach Steve Blank) <b>Early Evangelists</b>.</p>
+<h4>Woran du sie erkennst</h4>
+<ol class="schritte">
+<li>Sie <b>haben</b> das Problem.</li>
+<li>Sie <b>wissen</b>, dass sie es haben.</li>
+<li>Sie haben das <b>Budget</b>, es zu lösen.</li>
+<li>Sie haben sich schon eine eigene <b>Behelfslösung gebastelt</b>.</li>
+</ol>
+<p>Der vierte Punkt ist besonders aussagekräftig. Wer Excel-Tabellen, Skripte oder Zettelsysteme baut, um ein Problem zu umgehen, zeigt dir, dass es ihm wirklich wichtig ist.</p>
+<h4>Vorverkauf als Test</h4>
+<p>Der härteste Test ist Geld: eine Vorbestellung, eine Anzahlung oder eine Absichtserklärung. Crowdfunding-Kampagnen sind im Grunde ein großer Vorverkauf. Wer vor dem Bau zahlt, meint es ernst.</p>
+<div class="tipp"><b>Tipp:</b> Behandle Early Evangelists wie Partner. Sie geben dir ehrliches Feedback, empfehlen dich weiter und werden oft zu deinen besten Fürsprechern.</div>`,
+merke: ["Early Evangelists: haben das Problem, wissen davon, haben Budget, haben eine Behelfslösung.", "Selbstgebaute Behelfslösungen sind ein starkes Signal für echten Bedarf.", "Vorverkäufe sind der härteste und ehrlichste Test."],
+probier: "Wer in deinem Umfeld hat sich schon eine eigene Behelfslösung für dein Problemfeld gebaut (Tabelle, Skript, Zettel)? Das sind deine ersten Gesprächspartner."
+},
+{
+titel: "Nach dem Gespräch: als Team lernen", kap: "Kapitel 8", min: 4,
+kurz: "Kundenwissen muss beim ganzen Team ankommen, sonst entsteht ein Lern-Engpass.",
+inhalt: `
+<h4>Der Lern-Engpass</h4>
+<p>In vielen Teams führt nur eine Person die Kundengespräche, z. B. die Gründerin mit Vertriebshintergrund. Alle anderen müssen ihr glauben, was sie erzählt. Das nennt das Buch den <b>Lern-Engpass</b> (Learning Bottleneck).</p>
+<p>Die Folgen: Diskussionen werden zu Meinungsstreits („Die Kunden wollen X!“ – „Woher weißt du das?“), und die Person wird zum Flaschenhals für jede Entscheidung.</p>
+<h4>So verhinderst du ihn</h4>
+<ul>
+<li><b>Alle machen mit:</b> Auch Entwickler und Designer sollten Gespräche führen oder dabei sein.</li>
+<li><b>Gemeinsam vorbereiten:</b> Das Team legt die 3 großen Fragen zusammen fest.</li>
+<li><b>Gemeinsam auswerten:</b> Nach Gesprächen die Notizen zusammen durchgehen, mit wörtlichen Zitaten statt Zusammenfassungen.</li>
+</ul>
+<h4>Die Auswertung</h4>
+<ol class="schritte">
+<li>Notizen gemeinsam durchgehen. Was war neu, was war überraschend?</li>
+<li>Haben sich eure Vermutungen bestätigt oder nicht?</li>
+<li>Was ändert sich an euren Plänen, eurem Segment oder eurem Produkt?</li>
+<li>Wie lauten jetzt eure 3 großen Fragen?</li>
+</ol>
+<div class="tipp"><b>Notizen sind nutzlos, wenn ihr sie nie anschaut.</b> Plant feste Zeiten für die Auswertung ein.</div>
+<h4>Gespräche sind ein Werkzeug</h4>
+<p>Kundengespräche sind kein Selbstzweck. Manchmal ist es schneller, etwas zu bauen und zu testen. Und manchmal müsst ihr einfach eine Entscheidung treffen. Die Gespräche helfen, diese Entscheidung mit Fakten statt Bauchgefühl zu treffen.</p>`,
+merke: ["Lern-Engpass: Nur eine Person kennt die Kunden, alle anderen müssen glauben.", "Das ganze Team führt Gespräche und wertet sie gemeinsam aus.", "Nach jeder Runde: Was war neu? Was ändert sich? Was sind die neuen 3 großen Fragen?", "Notizen nützen nur, wenn ihr sie anschaut."],
+probier: "Plane eine 30-minütige Auswertungsrunde nach deinen nächsten drei Gesprächen und lade dazu alle ein, die am Projekt beteiligt sind."
+},
+{
+titel: "Warnsignale und Fazit", kap: "Fazit", min: 5,
+kurz: "Woran du merkst, dass ein Gespräch schiefläuft, und alles Wichtige auf einer Seite.",
+inhalt: `
+<h4>Warnsignale: Du machst etwas falsch, wenn …</h4>
+<ul>
+<li>du mehr redest als dein Gegenüber.</li>
+<li>die Person dich oder deine Idee lobt.</li>
+<li>du deine Idee vorgestellt hast und nicht weißt, wie es weitergeht.</li>
+<li>du keine Notizen hast.</li>
+<li>du die Notizen nicht mit dem Team besprochen hast.</li>
+<li>eine überraschende Antwort nichts an deinen Plänen geändert hat.</li>
+<li>du vor keiner deiner Fragen Angst hattest.</li>
+<li>du nicht genau weißt, auf welche Art von Kunde du dich konzentrierst.</li>
+</ul>
+<h4>Das Buch in fünf Sätzen</h4>
+<ol class="schritte">
+<li>Sprich über ihr Leben, nicht über deine Idee.</li>
+<li>Frag nach konkreter Vergangenheit, nicht nach Meinungen über die Zukunft.</li>
+<li>Ignoriere Komplimente, verankere Fluff, grab unter Ideen.</li>
+<li>Bitte um Commitment in Zeit, Reputation oder Geld, damit du weißt, woran du bist.</li>
+<li>Wähle ein enges Kundensegment und lerne als Team in einem festen Prozess.</li>
+</ol>
+<div class="tipp">Im Bereich <b>Nachschlagen</b> findest du alle <b>Faustregeln</b> des Buchs als Spickzettel. Im Quizbereich kannst du dein Wissen testen und mit dem <b>Fragen-Trainer</b> üben, gute von schlechten Fragen zu unterscheiden.</div>
+<p>Das Buch selbst ist kurz (rund 130 Seiten) und voller Beispiele und Dialoge. Wenn dir diese Zusammenfassung geholfen hat, lohnt es sich, es zum Nachschlagen griffbereit zu haben.</p>`,
+merke: ["Mehr reden als zuhören, Lob, keine Notizen und keine Angst vor Fragen sind Warnsignale.", "Überraschungen müssen Pläne verändern, sonst hörst du nicht zu.", "Kern des Buchs: über ihr Leben reden, Vergangenheit statt Zukunft, Commitment statt Komplimente, enges Segment, Team-Prozess."],
+probier: "Führ diese Woche ein einziges Gespräch nach dem Mom Test. Danach geh die Warnsignale durch: Welche haben zugetroffen?"
+}
+]
+};
+
+const GLOSSAR = [
+  ["Mom Test", "Eine Frage besteht ihn, wenn selbst jemand, der dich schonen will (wie deine Mutter), dich nicht anlügen kann, weil sie nach Fakten statt Meinungen fragt."],
+  ["Falsches Positiv", "Scheinbare Bestätigung, z. B. Lob für deine Idee, die dich in die falsche Richtung laufen lässt."],
+  ["Kompliment", "Lob für dich oder deine Idee. Kostet nichts und ist deshalb als Information wertlos."],
+  ["Fluff", "Vage Aussagen: Verallgemeinerungen („normalerweise“), Zukunftsversprechen („ich würde“) und Hypothesen („ich könnte“)."],
+  ["Verankern", "Fluff auf eine konkrete Situation in der Vergangenheit zurückführen: „Wann war das zuletzt?“"],
+  ["Pitch-Modus", "Du verkaufst deine Idee statt zuzuhören. Dein Gegenüber wird dann höflich statt ehrlich."],
+  ["Pathos-Problem", "Wenn du zeigst, wie viel dir die Idee bedeutet, fühlt sich dein Gegenüber verpflichtet, dich zu schonen."],
+  ["Look before you zoom", "Erst prüfen, ob ein Problem überhaupt wichtig ist, bevor du dich darauf konzentrierst."],
+  ["3 große Fragen", "Die drei wichtigsten Dinge, die du in der aktuellen Gesprächsrunde lernen musst."],
+  ["Marktrisiko / Produktrisiko", "Marktrisiko: Wollen die Leute das? (klärbar durch Gespräche) Produktrisiko: Können wir es bauen und verbreiten? (klärbar durch Bauen)"],
+  ["Commitment", "Die Person gibt etwas Wertvolles auf: Zeit, Reputation oder Geld."],
+  ["Fortschritt (Advancement)", "Die Person geht einen konkreten Schritt weiter Richtung Kauf, z. B. ein Folgetermin mit dem Entscheider."],
+  ["Zombie-Lead", "Ein Kontakt, der nie Nein und nie Ja sagt. Fühlt sich nach Fortschritt an, ist aber keiner."],
+  ["Early Evangelist", "Früher Kunde, der das Problem hat, davon weiß, Budget hat und schon eine Behelfslösung nutzt."],
+  ["Behelfslösung (Workaround)", "Was Menschen heute tun, um ein Problem zu umgehen, z. B. Tabellen, Skripte, Zettel. Starkes Signal für echten Bedarf."],
+  ["Vision, Framing, Weakness, Pedestal, Ask", "Fünfteilige Struktur für eine Gesprächsanfrage: Ziel, Stand, Wissenslücke, Wertschätzung, konkrete Bitte."],
+  ["Kunden-Slicing", "Eine breite Zielgruppe mit gezielten Fragen schrittweise auf ein konkretes Segment eingrenzen."],
+  ["Wer-Wo-Paar", "Ein Kundensegment, bei dem du weißt, wer die Kunden sind und wo du sie findest."],
+  ["Lern-Engpass", "Nur eine Person im Team spricht mit Kunden. Alle anderen müssen ihr glauben."]
+];
+
+</script>
+<script>
+// ================= Speicher (sicher, falls localStorage blockiert ist) =================
+const speicher={lies(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  schreib(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+
+// ================= Hell/Dunkel =================
+const root=document.documentElement;
+let thema=speicher.lies('momtest-thema',null);
+if(thema)root.dataset.theme=thema;
+$('thema').onclick=()=>{const dunkel=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  thema=dunkel?'light':'dark';root.dataset.theme=thema;speicher.schreib('momtest-thema',thema)};
+
+// ================= Fortschritt =================
+let gelesen=speicher.lies('momtest-gelesen',{});
+let zuletzt=speicher.lies('momtest-zuletzt',null);
+const schluessel=(id,i)=>id+'-'+i;
+const anzahlGelesen=id=>LEKTIONEN[id].filter((_,i)=>gelesen[schluessel(id,i)]).length;
+const gesamtLektionen=KURSE.reduce((s,k)=>s+LEKTIONEN[k.id].length,0);
+function erstUngelesen(id){const i=LEKTIONEN[id].findIndex((_,i)=>!gelesen[schluessel(id,i)]);return i<0?0:i}
+function fortBalken(k){const n=anzahlGelesen(k.id),t=LEKTIONEN[k.id].length;return `<div class="fort"><div class="t"><div style="width:${n/t*100}%;background:${k.farbe}"></div></div>${n}/${t} gelesen</div>`}
+function naechsteLektion(){ // nächste ungelesene Lektion in Kursreihenfolge
+  for(const k of KURSE){const i=LEKTIONEN[k.id].findIndex((_,i)=>!gelesen[schluessel(k.id,i)]);if(i>=0)return{k,i}}return null}
+
+// ================= Routing =================
+function route(){
+  const teile=location.hash.slice(1).split('/');
+  let ziel='v-uebersicht';
+  if(teile[0]==='quiz')ziel='v-quiz';
+  else if(teile[0]==='lernen'&&teile[1]&&Object.prototype.hasOwnProperty.call(LEKTIONEN,teile[1]))ziel='v-lektion';
+  if(ziel==='v-lektion'){const max=LEKTIONEN[teile[1]].length-1;lektion(teile[1],Math.max(0,Math.min(parseInt(teile[2])||0,max)))}
+  if(ziel==='v-uebersicht')uebersicht();
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===ziel));
+  $('l-lernen').classList.toggle('on',ziel!=='v-quiz');
+  $('l-quiz').classList.toggle('on',ziel==='v-quiz');
+  $('l-lernen').setAttribute('aria-current',ziel!=='v-quiz'?'page':'false');
+  $('l-quiz').setAttribute('aria-current',ziel==='v-quiz'?'page':'false');
+  document.title=ziel==='v-quiz'?'Quiz · Mom Test Lernhub':ziel==='v-lektion'?LEKTIONEN[teile[1]][Math.max(0,Math.min(parseInt(teile[2])||0,LEKTIONEN[teile[1]].length-1))].titel+' · Mom Test Lernhub':'Mom Test Lernhub';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// ================= Übersicht =================
+function uebersicht(){
+  const g=Object.keys(gelesen).filter(k=>gelesen[k]).length,nx=naechsteLektion();
+  let knopf;
+  if(zuletzt&&LEKTIONEN[zuletzt.id]&&LEKTIONEN[zuletzt.id][zuletzt.i]&&g>0&&nx){const z=nx;knopf=`<a class="btn akzent" href="#lernen/${z.k.id}/${z.i}">Weiterlernen: ${LEKTIONEN[z.k.id][z.i].titel} →</a>`}
+  else if(!nx)knopf=`<a class="btn akzent" href="#quiz">Alles gelesen. Zum Quiz →</a>`;
+  else knopf=`<a class="btn akzent" href="#lernen/grund/0">Mit Lektion 1 starten →</a>`;
+  $('gesamt').innerHTML=`<div class="meta" style="margin-bottom:6px">Dein Fortschritt</div><div class="zahl">${g} <small>von ${gesamtLektionen} Lektionen</small></div>
+    <div class="t">${KURSE.map(k=>`<div style="width:${anzahlGelesen(k.id)/gesamtLektionen*100}%;background:${k.farbe}"></div>`).join('')}</div>${knopf}
+    ${g?'<button class="reset" onclick="zuruecksetzen()">Fortschritt zurücksetzen</button>':''}`;
+  $('cards').innerHTML=KURSE.map((k,n)=>{const gk=anzahlGelesen(k.id),t=LEKTIONEN[k.id].length,min=LEKTIONEN[k.id].reduce((s,l)=>s+l.min,0);
+    return `<div class="card"><div class="bar" style="background:${k.farbe}"></div><div class="meta" style="margin:0">Teil ${n+1} · ${k.level}</div><h3>${k.titel}</h3><div class="meta">${t} Lektionen · ca. ${min} Min. Lesezeit</div><p>${k.kurz}</p>${fortBalken(k)}<div><a class="btn" href="#lernen/${k.id}/${erstUngelesen(k.id)}">${gk===0?'Teil starten':gk===t?'Nochmal ansehen':'Weiterlernen'} →</a></div></div>`}).join('');
+}
+function zuruecksetzen(){if(!confirm('Gelesen-Markierungen aller Lektionen zurücksetzen?'))return;gelesen={};zuletzt=null;speicher.schreib('momtest-gelesen',gelesen);speicher.schreib('momtest-zuletzt',null);uebersicht()}
+$('cheat').innerHTML=BEFEHLE.map(b=>`<div><code>${b.befehl}</code><p>${b.text}</p></div>`).join('');
+$('faust').innerHTML=FAUSTREGELN.map(r=>`<li>${r}</li>`).join('');
+$('glossar').innerHTML=GLOSSAR.map(([w,e])=>`<details><summary>${w}</summary><p>${e}</p></details>`).join('');
+
+// ================= Suche =================
+const nurText=h=>{const d=document.createElement('div');d.innerHTML=h.replace(/<(\/?(p|li|td|th|h4|div|span class="wert)[^>]*)>/g,' <$1> ');return d.textContent.replace(/\s+/g,' ').replace(/ ([,.;:!?“])/g,'$1').trim()};
+const suchIndex=[];KURSE.forEach(k=>LEKTIONEN[k.id].forEach((l,i)=>suchIndex.push({k,i,l,text:nurText(l.inhalt+' '+l.merke.join(' '))})));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ausschnitt(text,q){const p=text.toLowerCase().indexOf(q);if(p<0)return'';const a=Math.max(0,p-50),s=text.slice(a,p+q.length+70);
+  const r=esc(s),qi=r.toLowerCase().indexOf(esc(q).toLowerCase());return (a?'… ':'')+(qi<0?r:r.slice(0,qi)+'<mark>'+r.slice(qi,qi+esc(q).length)+'</mark>'+r.slice(qi+esc(q).length))+' …'}
+$('such').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),t=$('treffer');
+  if(q.length<2){t.innerHTML='';return}
+  const r=suchIndex.map(x=>{const imTitel=x.l.titel.toLowerCase().includes(q),imKurz=x.l.kurz.toLowerCase().includes(q),imText=x.text.toLowerCase().includes(q);
+    return{...x,punkte:imTitel?3:imKurz?2:imText?1:0}}).filter(x=>x.punkte).sort((a,b)=>b.punkte-a.punkte).slice(0,6);
+  t.innerHTML=r.length?r.map(x=>`<a class="treffer" href="#lernen/${x.k.id}/${x.i}"><b>${x.l.titel}</b><br><small>${x.k.titel} · ${x.l.kap}</small><br><small>${x.punkte===1?ausschnitt(x.text,q):esc(x.l.kurz)}</small></a>`).join(''):'<p class="sub" style="margin:8px 4px">Keine Lektion gefunden.</p>'});
+
+// ================= Lektion =================
+let aktuell=null;
+function lektion(id,i){
+  aktuell={id,i};zuletzt={id,i};speicher.schreib('momtest-zuletzt',zuletzt);
+  const k=KURSE.find(x=>x.id===id),L=LEKTIONEN[id],l=L[i],letzte=i===L.length-1,schmal=matchMedia('(max-width:900px)').matches;
+  $('v-lektion').innerHTML=`
+  <nav class="krumen" aria-label="Brotkrumen"><a href="#lernen">Lernbereich</a> › ${k.titel} › Lektion ${i+1}</nav>
+  <div class="lesen">
+    <details class="liste" ${schmal?'':'open'} id="liste"><summary><div><h4>${k.titel}</h4><div class="meta" style="margin:0">Lektion ${i+1} von ${L.length}</div></div></summary>
+      ${fortBalken(k)}
+      ${L.map((x,n)=>`<a href="#lernen/${id}/${n}" class="${n===i?'on':''} ${gelesen[schluessel(id,n)]?'ok':''}" ${n===i?'aria-current="page"':''}><i>${gelesen[schluessel(id,n)]?'✓':n+1}</i><span>${x.titel}</span></a>`).join('')}
+      <div class="andere">Andere Themen${KURSE.filter(x=>x.id!==id).map(x=>`<a href="#lernen/${x.id}/${erstUngelesen(x.id)}">${x.titel} →</a>`).join('')}</div>
+    </details>
+    <article><div class="lesebreite">
+      <div class="kopf"><span style="color:${k.farbe};font-weight:700">${k.titel}</span><span>Lektion ${i+1} von ${L.length}</span><span>${l.kap}</span><span>${l.min} Min. Lesezeit</span>${gelesen[schluessel(id,i)]?'<span style="color:var(--ok)">✓ gelesen</span>':''}</div>
+      <h1>${l.titel}</h1>
+      <p class="intro">${l.kurz}</p>
+      ${l.inhalt}
+      <div class="merke"><h5>Das Wichtigste</h5><ul>${l.merke.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+      <div class="probier"><h5>Probier's aus</h5><p>${l.probier}</p></div>
+      <div class="unten" id="unten">
+        ${i>0?`<a class="btn ghost" href="#lernen/${id}/${i-1}">← Zurück</a>`:`<a class="btn ghost" href="#lernen">← Übersicht</a>`}
+        <button class="btn" onclick="fertig('${id}',${i})">${letzte?'✓ Gelesen, Thema abschließen':'✓ Gelesen, weiter →'}</button>
+      </div>
+      ${!letzte?`<p class="meta" style="text-align:right;margin:10px 0 0">Als Nächstes: ${L[i+1].titel}</p>`:''}
+      <p class="hinweis-tasten">Tipp: Mit den Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> blätterst du durch die Lektionen.</p>
+    </div></article>
+  </div>`;
+  // Tabellen scrollbar machen, Kopier-Buttons an Codeblöcke
+  document.querySelectorAll('article .tbl').forEach(t=>{const w=document.createElement('div');w.className='tbl-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+  document.querySelectorAll('article pre').forEach(p=>{const b=document.createElement('button');b.className='kopier';b.type='button';b.textContent='Kopieren';
+    b.onclick=()=>kopieren(p.querySelector('code').innerText,()=>{b.textContent='Kopiert ✓';setTimeout(()=>b.textContent='Kopieren',1500)});p.appendChild(b)});
+}
+function kopieren(text,ok){const fb=()=>{const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+function fertig(id,i){gelesen[schluessel(id,i)]=true;speicher.schreib('momtest-gelesen',gelesen);
+  if(i<LEKTIONEN[id].length-1){location.hash=`lernen/${id}/${i+1}`;return}
+  const k=KURSE.find(x=>x.id===id),n=KURSE.findIndex(x=>x.id===id),nk=KURSE[n+1];
+  lektion(id,i); // Liste & Status aktualisieren
+  $('unten').innerHTML=`<div class="fertig-box"><h3 style="margin:0 0 6px">„${k.titel}“ abgeschlossen!</h3><p style="color:var(--muted);margin:0 0 16px">Teste jetzt, was hängen geblieben ist${nk?', oder mach direkt mit dem nächsten Thema weiter':''}.</p>
+    <div class="knopfreihe" style="justify-content:center"><a class="btn akzent" href="#quiz" onclick="quizStarten('${id}')">Quiz zu diesem Thema</a>${nk?`<a class="btn ghost" href="#lernen/${nk.id}/${erstUngelesen(nk.id)}">Weiter mit ${nk.titel} →</a>`:`<a class="btn ghost" href="#lernen">Zur Übersicht</a>`}</div></div>`;
+  $('unten').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ================= Quiz =================
+const WISSEN=QUIZ.filter(f=>f.typ!=='trainer'),TRAINER=QUIZ.filter(f=>f.typ==='trainer');
+let fragen=[],qi=0,ergebnisse=[],auswahl='alle',beantwortet=false,naechsterStart=null;
+let bestwerte=speicher.lies('momtest-bestwerte',{});
+function quizStarten(w){naechsterStart=w} // wird nach dem Wechsel in den Quizbereich ausgeführt
+function startseite(){beantwortet=true;
+  const bw=w=>bestwerte[w]?`<br><small>Bestwert: ${bestwerte[w].r}/${bestwerte[w].n}</small>`:'';
+  $('q').innerHTML=`<h3 style="margin-top:0">Welches Quiz möchtest du machen?</h3><div class="wahl">
+    <button class="trainer" onclick="start('trainer')"><span><b>Fragen-Trainer</b><br><small>Besteht die Frage den Mom Test oder nicht?</small></span><span class="rechts"><small>${TRAINER.length} Fragen</small>${bw('trainer')}</span></button>
+    <button onclick="start('alle')"><span><b>Alles</b><br><small>Gemischte Wissensfragen aus allen vier Themen</small></span><span class="rechts"><small>${WISSEN.length} Fragen</small>${bw('alle')}</span></button>
+    ${KURSE.map(k=>`<button onclick="start('${k.id}')"><span><b>${k.titel}</b><br><small>${k.frage}</small></span><span class="rechts"><small>${WISSEN.filter(f=>f.kurs===k.id).length} Fragen</small>${bw(k.id)}</span></button>`).join('')}</div>
+    <p class="meta" style="margin:12px 0 0">Tipp: Antworte mit den Tasten <kbd>1</kbd>–<kbd>4</kbd>, weiter geht's mit <kbd>Enter</kbd>.</p>`}
+function vorbereiten(f){ // Antworten mischen, richtige Antwort mitführen
+  const a=f.antworten.map((t,n)=>({t,ok:n===f.richtig}));if(!f.fest)return{...f,opts:mischen(a)};return{...f,opts:a}}
+function start(w,liste){auswahl=w;fragen=mischen(liste||(w==='alle'?WISSEN:w==='trainer'?TRAINER:WISSEN.filter(f=>f.kurs===w))).map(vorbereiten);qi=0;ergebnisse=[];frage()}
+function frage(){beantwortet=false;const f=fragen[qi];
+  $('q').innerHTML=`<div class="prog"><div style="width:${qi/fragen.length*100}%"></div></div><div class="qtag"><span>Frage ${qi+1} von ${fragen.length}</span><span>${f.typ==='trainer'?'Fragen-Trainer':kursName(f.kurs)}</span></div>${f.typ==='trainer'?'<p class="meta" style="margin:10px 0 0">Besteht diese Frage den Mom Test?</p>':''}<h3>${f.frage}</h3>${f.opts.map((o,n)=>`<button class="opt" onclick="antwort(${n})"><b>${n+1}</b><span>${esc(o.t)}</span></button>`).join('')}<div id="after" aria-live="polite"></div>`}
+function antwort(n){if(beantwortet)return;beantwortet=true;const f=fragen[qi],ok=f.opts[n].ok;
+  document.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(f.opts[k].ok)o.classList.add('ok');else if(k===n)o.classList.add('bad')});
+  ergebnisse.push({f,ok});
+  const lk=LEKTIONEN[f.kurs][f.lektion];
+  $('after').innerHTML=`<div class="expl"><b class="${ok?'r-ok':'r-bad'}">${ok?'Richtig!':'Leider falsch.'}</b> ${f.erklaerung}${!ok&&lk?`<br><a href="#lernen/${f.kurs}/${f.lektion}">Nachlesen: ${lk.titel} →</a>`:''}</div><button class="btn" id="weiterBtn" onclick="weiter()">${qi+1<fragen.length?'Nächste Frage →':'Ergebnis anzeigen'}</button>`;
+  $('weiterBtn').focus({preventScroll:true})}
+function weiter(){qi++;if(qi<fragen.length)return frage();
+  beantwortet=true;
+  const r=ergebnisse.filter(e=>e.ok).length,n=fragen.length,q=r/n,falsch=ergebnisse.filter(e=>!e.ok).map(e=>QUIZ.find(x=>x.frage===e.f.frage));
+  let neuerBest=false;
+  if(auswahl!=='wiederholung'&&(!bestwerte[auswahl]||q>bestwerte[auswahl].r/bestwerte[auswahl].n)){bestwerte[auswahl]={r,n};neuerBest=true;speicher.schreib('momtest-bestwerte',bestwerte)}
+  const proKurs=KURSE.map(k=>{const a=ergebnisse.filter(e=>e.f.kurs===k.id);return a.length?`<div class="zeile"><a href="#lernen/${k.id}/0">${k.titel}</a><b>${a.filter(e=>e.ok).length}/${a.length}</b></div>`:''}).join('');
+  const nachlesen=[...new Map(ergebnisse.filter(e=>!e.ok).map(e=>[e.f.kurs+'/'+e.f.lektion,e.f])).values()];
+  window._falsch=falsch;
+  $('q').innerHTML=`<div class="prog"><div style="width:100%"></div></div><p class="qtag" style="display:block">Dein Ergebnis${neuerBest&&auswahl!=='wiederholung'?' · Neuer Bestwert':''}</p><p class="score">${r}/${n}</p>
+    <p>${q===1?'Perfekt! Alles richtig.':q>=.8?'Stark! Du hast den Mom Test verinnerlicht.':q>=.5?'Solide Basis. Die Lektionen unten helfen dir bei den Lücken.':'Guter Anfang. Im Lernbereich findest du alles zum Nachlesen.'}</p>
+    ${proKurs}
+    ${nachlesen.length?`<h4 style="margin:24px 0 6px">Zum Nachlesen</h4>${nachlesen.map(f=>`<div class="zeile"><a href="#lernen/${f.kurs}/${f.lektion}">${LEKTIONEN[f.kurs][f.lektion].titel}</a><small style="color:var(--muted)">${kursName(f.kurs)}</small></div>`).join('')}`:''}
+    <div class="knopfreihe">${falsch.length?`<button class="btn akzent" onclick="start('wiederholung',window._falsch)">${falsch.length} falsche ${falsch.length===1?'Frage':'Fragen'} wiederholen</button>`:''}<button class="btn" onclick="start(auswahl==='wiederholung'?'alle':auswahl)">Neuer Durchgang</button><button class="btn ghost" onclick="startseite()">Anderes Quiz</button></div>`;
+  $('q').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// Wechsel in den Quizbereich mit Vorauswahl
+addEventListener('hashchange',()=>{if(location.hash==='#quiz'&&naechsterStart){const w=naechsterStart;naechsterStart=null;start(w)}});
+
+// ================= Tastatur =================
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('such').value){$('such').value='';$('treffer').innerHTML='';$('such').blur();return}
+  if((e.target.closest&&e.target.closest('input,textarea,select,summary'))||e.metaKey||e.ctrlKey||e.altKey)return;
+  if($('v-quiz').classList.contains('on')){
+    if(!beantwortet&&/^[1-4]$/.test(e.key)&&fragen[qi]&&+e.key<=fragen[qi].opts.length){antwort(+e.key-1);e.preventDefault()}
+    else if(e.key==='Enter'&&beantwortet&&$('weiterBtn')&&document.activeElement!==$('weiterBtn')){$('weiterBtn').click();e.preventDefault()}
+  } else if($('v-lektion').classList.contains('on')&&aktuell){
+    const L=LEKTIONEN[aktuell.id];
+    if(e.key==='ArrowRight'&&aktuell.i<L.length-1)location.hash=`lernen/${aktuell.id}/${aktuell.i+1}`;
+    if(e.key==='ArrowLeft'&&aktuell.i>0)location.hash=`lernen/${aktuell.id}/${aktuell.i-1}`;
+  }
+});
+
+startseite();
+</script>
+<script>
+// Aufbau der Seite: Kreislauf-Übersicht mit 60-Sekunden-Tour, Bereich „Nachschlagen“, Themen-Leiste in Lektionen
+const THEMEN=KURSE;
+
+const setzeKopf=()=>document.documentElement.style.setProperty('--kopf',document.querySelector('header').offsetHeight+'px');setzeKopf();addEventListener('resize',setzeKopf);
+// Übersicht entschlacken: alles zum Nachschlagen in einen eigenen Bereich
+(function(){
+  ['.regeln','.cta'].forEach(s=>{const e=document.querySelector('#v-uebersicht '+s);if(e)e.remove()});
+  const h=$('s-inhalt');h.nextElementSibling.remove();h.remove();
+  const sec=document.createElement('section');sec.className='view';sec.id='v-nachschlagen';
+  sec.innerHTML='<div class="hero klein"><div class="eyebrow">Nachschlagen</div><h1>Alles zum Nachschlagen.</h1><p>Gute Fragen, die Faustregeln des Buchs und alle Begriffe, jeweils auf einen Blick.</p></div>';
+  $('v-quiz').before(sec);
+  const gr=[['s-fragen','Gute Fragen'],['s-regeln','Faustregeln'],['s-glossar','Glossar']],bar=document.createElement('div'),panels=[];
+  bar.className='tabs';bar.setAttribute('role','tablist');sec.appendChild(bar);
+  gr.forEach(([id,label],n)=>{const h2=$(id),p=document.createElement('div');p.className='panel'+(n?'':' on');
+    const teile=[];let el=h2;while(el&&!(el!==h2&&el.tagName==='H2')&&!(el.classList&&el.classList.contains('cta'))){teile.push(el);el=el.nextElementSibling}
+    teile.forEach(t=>p.appendChild(t));sec.appendChild(p);panels.push(p);
+    const b=document.createElement('button');b.textContent=label;b.setAttribute('role','tab');b.setAttribute('aria-selected',n?'false':'true');
+    b.onclick=()=>{panels.forEach((x,m)=>x.classList.toggle('on',m===n));bar.querySelectorAll('button').forEach((x,m)=>x.setAttribute('aria-selected',m===n?'true':'false'))};bar.appendChild(b)});
+  const a=document.createElement('a');a.href='#nachschlagen';a.id='l-nach';a.textContent='Nachschlagen';$('l-lernen').after(a);
+  $('such').parentNode.appendChild($('treffer'));
+  document.addEventListener('click',e=>{if(!e.target.closest('.suche')&&$('treffer').innerHTML){$('treffer').innerHTML=''}});
+  document.querySelector('#v-uebersicht .hero h1').textContent='The Mom Test auf einen Blick.';
+  document.querySelector('#v-uebersicht .hero p').textContent='Wie du mit Kunden sprichst, ohne angelogen zu werden. Das Buch, geordnet nach seinen großen Fragen.';
+})();
+function nachRoute(){const n=location.hash==='#nachschlagen';$('l-nach').classList.toggle('on',n);$('l-nach').setAttribute('aria-current',n?'page':'false');if(!n)return;$('l-lernen').setAttribute('aria-current','false');
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-nachschlagen'));$('l-lernen').classList.remove('on');$('l-quiz').classList.remove('on');document.title='Nachschlagen · Mom Test Lernhub'}
+addEventListener('hashchange',nachRoute);
+// Lektion: Themen-Leiste und Nummern oben
+const _lk=lektion;
+lektion=function(id,i){_lk(id,i);const k=KURSE.find(x=>x.id===id),L=LEKTIONEN[id],st=document.createElement('div');st.className='stepper';st.style.setProperty('--f',k.farbe);
+  st.innerHTML=`<div class="st-teile">${KURSE.map((x,n)=>`<a href="#lernen/${x.id}/${erstUngelesen(x.id)}" class="${x.id===id?'on':''}" style="--f:${x.farbe}">${n+1}. ${x.titel}</a>`).join('')}</div><div class="st-punkte" aria-label="Lektionen">${L.map((l,n)=>{const ok=gelesen[schluessel(id,n)];return `<a href="#lernen/${id}/${n}" title="${l.titel}" class="${n===i?'on':''} ${ok?'ok':''}">${ok&&n!==i?'✓':n+1}</a>`}).join('')}</div>`;
+  document.querySelector('#v-lektion .lesen').before(st)};
+function lektionsListe(t,mitKurz){return LEKTIONEN[t.id].map((l,i)=>{const ok=gelesen[schluessel(t.id,i)];return `<a href="#lernen/${t.id}/${i}" class="${ok?'ok':''}"><i>${ok?'✓':i+1}</i><span>${mitKurz?`<b>${l.titel}</b><small>${l.kap} · ${l.min} Min.</small>`:l.titel}</span></a>`}).join('')}
+function knopf(t){const L=LEKTIONEN[t.id],g=anzahlGelesen(t.id);return `<a class="btn akzent" style="background:${t.farbe};border-color:${t.farbe}" href="#lernen/${t.id}/${erstUngelesen(t.id)}">${g===0?'Thema starten':g===L.length?'Nochmal ansehen':'Weiterlernen'} →</a>`}
+function detailHTML(t,label){const k=KURSE.find(x=>x.id===t.id);
+  return `<div class="detail" style="--f:${t.farbe}"><span class="st-nr">${label} · ${t.level}</span><h3>${t.frage}</h3><p class="d-kurz">${t.kurz}</p><ul class="punkte">${t.punkte.map(p=>`<li>${p}</li>`).join('')}</ul><div class="d-lek">${lektionsListe(t,true)}</div><div class="d-fuss">${fortBalken(k)}${knopf(t)}</div></div>`}
+let gewaehlt='grund';
+function waehle(id,ohneFokus){gewaehlt=id;uebersicht();const s=document.querySelector(`.kreis .seg[data-id="${id}"]`);if(s&&!ohneFokus)s.focus({preventScroll:true});
+  if(matchMedia('(max-width:900px)').matches){const d=document.querySelector('#cards .detail');if(d)d.scrollIntoView({behavior:'smooth',block:'start'})}}
+function gehFolie(n){folie=Math.max(0,Math.min(FOLIEN.length-1,n));uebersicht();const b=document.querySelector('.tour-nav .btn.akzent');if(b)b.focus({preventScroll:true})}
+
+const T0=()=>THEMEN[0];
+function miniLek(){return `<div class="mini-lek">${LEKTIONEN.grund.map((l,i)=>`<a href="#lernen/grund/${i}" class="${gelesen[schluessel('grund',i)]?'ok':''}">${gelesen[schluessel('grund',i)]?'✓ ':''}Lektion ${i+1}: ${l.titel}</a>`).join('')}</div>`}
+const BSP=`<div class="bsp"><div class="schlecht"><b class="r-bad">Fällt durch</b><p>„Würdest du eine App kaufen, die deine Rezepte organisiert?“</p><small>→ „Klar, tolle Idee!“ Höflich, aber wertlos.</small></div><div class="gut"><b class="r-ok">Besteht</b><p>„Wie hast du zuletzt ein neues Rezept gesucht?“</p><small>→ „Kostenlos im Internet, am Ende hab ich doch das Alte gekocht.“ Echte Fakten.</small></div></div>`;
+const REGELN3=`<div class="regeln3"><div><b>1</b>Sprich über ihr Leben, nicht über deine Idee</div><div><b>2</b>Frag nach konkreter Vergangenheit, nicht nach der Zukunft</div><div><b>3</b>Rede weniger, hör mehr zu</div></div>`;
+const CHECK=`<ul class="check"><li>Geht es um <b>ihr Leben</b> oder um <b>meine Idee</b>?</li><li>Frage ich nach <b>Vergangenheit</b> oder nach der <b>Zukunft</b>?</li><li>Rede ich gerade <b>mehr</b> als die andere Person?</li></ul>`;
+function fortschrittZeile(){const g=KURSE.reduce((s,k)=>s+anzahlGelesen(k.id),0),nx=naechsteLektion(),box=document.querySelector('.kreis>div:first-child');
+  if(box)box.insertAdjacentHTML('beforeend',`<p class="fz">${g} von ${gesamtLektionen} Lektionen gelesen · ${nx?`<a href="#lernen/${nx.k.id}/${nx.i}">${g?'Weiterlernen':'Mit Lektion 1 starten'} →</a>`:'<a href="#quiz">Alles gelesen. Zum Quiz →</a>'}${g?' · <button class="link" onclick="zuruecksetzen()">Zurücksetzen</button>':''}</p>`)}
+
+function bogen(cx,cy,r1,r2,a0,a1){const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x1,y1]=p(r2,a0),[x2,y2]=p(r2,a1),[x3,y3]=p(r1,a1),[x4,y4]=p(r1,a0);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r2} ${r2} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}L${x3.toFixed(1)} ${y3.toFixed(1)}A${r1} ${r1} 0 0 0 ${x4.toFixed(1)} ${y4.toFixed(1)}Z`}
+const KURZ={kunden:['Kunden','finden'],fragen:['Gute Fragen','stellen'],prozess:['Prozess &','Commitment']};
+const _ueb=uebersicht;
+uebersicht=function(){_ueb();const t=THEMEN.find(x=>x.id===gewaehlt)||THEMEN[0],rad=d=>d*Math.PI/180;
+  let svg='';THEMEN.slice(1).forEach((x,n)=>{const a0=-90+n*120+4,a1=a0+112,m=rad((a0+a1)/2),r=146,cx=200+r*Math.cos(m),cy=200+r*Math.sin(m),on=x.id===gewaehlt,f=on?'fill:#fff':'fill:var(--text)';
+    const ap=rad(-90+(n+1)*120),ax=200+146*Math.cos(ap),ay=200+146*Math.sin(ap);
+    svg+=`<g class="seg ${on?'on':''}" data-id="${x.id}" role="button" aria-pressed="${on}" tabindex="0" aria-label="${x.frage}" onclick="waehle('${x.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();waehle('${x.id}')}"><path d="${bogen(200,200,98,194,rad(a0),rad(a1))}" fill="${x.farbe}" fill-opacity=".2"/>
+      <text x="${cx}" y="${cy-14}" text-anchor="middle" font-size="22" font-weight="800" style="${f}">${n+1}</text><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="14" font-weight="700" style="${f}">${KURZ[x.id][0]}</text><text x="${cx}" y="${cy+24}" text-anchor="middle" font-size="14" font-weight="700" style="${f}">${KURZ[x.id][1]}</text></g>
+      <path d="M-9 0 H7 M1 -6 L7 0 L1 6" fill="none" style="stroke:var(--text)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)}) rotate(${-90+(n+1)*120+90})"/>`});
+  const g=THEMEN[0],gon=gewaehlt==='grund',gf=gon?'fill:#fff':'fill:var(--text)';
+  svg+=`<g class="seg ${gon?'on':''}" data-id="grund" role="button" aria-pressed="${gon}" tabindex="0" aria-label="${g.frage}" onclick="waehle('grund')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();waehle('grund')}"><circle cx="200" cy="200" r="88" fill="${g.farbe}" fill-opacity="${gon?1:.2}"/><text x="200" y="188" text-anchor="middle" font-size="13" font-weight="700" style="${gf}">DAS PRINZIP</text><text x="200" y="210" text-anchor="middle" font-size="18" font-weight="800" style="${gf}">Der Mom Test</text><text x="200" y="230" text-anchor="middle" font-size="12.5" style="${gf}">Was ist das?</text></g>`;
+  const label=t.id==='grund'?'Das Prinzip':'Schritt '+THEMEN.indexOf(t);
+  $('cards').innerHTML=`<div class="kreis"><div><svg viewBox="0 0 400 400" role="group" aria-label="Kreislauf des Mom Tests">${svg}</svg><p class="unter">Ein Kreislauf: Nach dem Auswerten beginnt die nächste Gesprächsrunde.</p></div>${detailHTML(t,label)}</div>`};
+
+let folie=0;
+const FOLIEN=[
+ ['1 · Das Problem','Alle lügen dich an, aus Höflichkeit.',`<p class="gross">Erzählst du Leuten von deiner Idee, wollen sie dich nicht enttäuschen. Komplimente kosten nichts, und über die Zukunft sind alle zu optimistisch.</p><div><span class="sprechblase du">Ich hab eine Idee für eine App. Würdest du die nutzen?</span></div><div><span class="sprechblase">Klar, klingt super!</span></div><p class="d-kurz" style="margin-top:12px">Fühlt sich gut an, ist aber wertlos.</p>`],
+ ['2 · Der Test','Selbst deine Mutter darf dich nicht anlügen können.',`<div class="def">Eine Frage besteht den Mom Test, wenn dich selbst deine Mutter damit nicht anlügen kann.</div><p class="gross">Deine Mutter liebt dich und lobt jede Idee. Wenn deine Frage sogar bei ihr eine ehrliche, nützliche Antwort bringt, dann ist es eine gute Frage.</p>`],
+ ['3 · Die Lösung','Frag nach ihrem Leben, nicht nach deiner Idee.',`<p class="gross">Über Fakten aus der Vergangenheit kann man kaum lügen. Daraus ergeben sich drei Regeln:</p>${REGELN3}`],
+ ['4 · In der Praxis','So klingt der Unterschied.',`${BSP}<div class="d-h">Prüf jede Frage, bevor du sie stellst</div>${CHECK}`]
+];
+const _uebC=uebersicht;
+uebersicht=function(){_uebC();
+  if(gewaehlt==='grund'){const t=T0(),[nr,titel,inhalt]=FOLIEN[folie],letzte=folie===FOLIEN.length-1;
+    document.querySelector('#cards .detail').outerHTML=`<div class="detail" style="--f:${t.farbe}"><div class="tour-kopf"><span class="st-nr">Der Mom Test in 60 Sekunden · ${nr}</span><div class="dots" aria-label="Folien">${FOLIEN.map((_,n)=>`<button aria-label="Folie ${n+1}" class="${n===folie?'on':''}" onclick="gehFolie(${n})"></button>`).join('')}</div></div>
+    <div class="folie"><h3>${titel}</h3>${inhalt}</div>
+    <div class="tour-nav">${folie?`<button class="btn ghost" onclick="gehFolie(folie-1)">← Zurück</button>`:'<span></span>'}${letzte?`<button class="btn akzent" style="background:${THEMEN[1].farbe};border-color:${THEMEN[1].farbe}" onclick="folie=0;waehle('kunden')">Weiter zu Schritt 1: Kunden finden →</button>`:`<button class="btn akzent" style="background:${t.farbe};border-color:${t.farbe}" onclick="gehFolie(folie+1)">Weiter →</button>`}</div>${miniLek()}</div>`}
+  fortschrittZeile()};
+
+</script>
+<script>route();nachRoute();</script>
+</body>
+</html>
